@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actors - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchActors() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">FamousWorld 🌍</h1>
+  </header>
+
+  <section class="hero actor-hero">
+    <h2>Famous Global Actors & Superheroes</h2>
+    <p>Explore iconic stars from around the world and Marvel Universe.</p>
+  </section>
+
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search actors..." onkeyup="searchActors()" />
+  </section>
+
+  <section class="profile-grid">
+    <!-- korea -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/kim.jpeg" alt="Kim Soo Hyun (South Korea)" />
+      <h3>Kim Soo Hyun (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Kim_Soo-hyun" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/hyun.jpeg" alt="Hyun Bin (South Korea)" />
+      <h3>Hyun Bin (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Hyun_Bin" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/song.jpeg" alt="Song Joong-ki (South Korea)" />
+      <h3>Song Joong-ki (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Song_Joong-ki" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/park.jpeg" alt="Park Seo-joon (South Korea)" />
+      <h3>Park Seo-joon (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Park_Seo-joon" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/zhan.jpeg" alt="Xiao Zhan (China)" />
+      <h3>Xiao Zhan (China)</h3>
+      <div class="origin-label">China</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Xiao_Zhan" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/wang.jpeg" alt="Wang Yibo (China)" />
+      <h3>Wang Yibo (China)</h3>
+      <div class="origin-label">China</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Wang_Yibo" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/dylan.jpeg" alt="Dylan Wang (Wang Hedi) (China)" />
+      <h3>Dylan Wang (Wang Hedi) (China)</h3>
+      <div class="origin-label">China</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Dylan_Wang" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/jackson.jpeg" alt="Jackson Yee (Yiyang Qianxi) (China)" />
+      <h3>Jackson Yee (Yiyang Qianxi) (China)</h3>
+      <div class="origin-label">China</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Jackson_Yee" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/zhang.jpeg" alt="Zhang Linghe (China)" />
+      <h3>Zhang Linghe (China)</h3>
+      <div class="origin-label">China</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Zhang_Linghe" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/kento.jpeg" alt="Kento Yamazaki (Japan)" />
+      <h3>Kento Yamazaki (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Kento_Yamazaki" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/fumiya.jpeg" alt="Fumiya Takahashi (Japan)" />
+      <h3>Fumiya Takahashi (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Fumiya_Takahashi" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/taisei.jpeg" alt="Taisei Kido (Japan)" />
+      <h3>Taisei Kido (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Taisei_Kido" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/takeru.jpeg" alt="Takeru Satoh (Japan)" />
+      <h3>Takeru Satoh (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Takeru_Satoh" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/takasugi.jpeg" alt="Mahiro Takasugi (Japan)" />
+      <h3>Mahiro Takasugi (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Mahiro_Takasugi" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- India -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/shahrukh.jpg" alt="Shah_Rukh_Khan" />
+      <h3>Shah Rukh Khan</h3>
+      <div class="origin-label">India</div>
+      <p>King of Bollywood, known for romantic and dramatic roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Shah_Rukh_Khan" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actors_img/Salman.jpg" alt="Salman_Khan" />
+      <h3>Salman Khan</h3>
+      <div class="origin-label">India</div>
+      <p>Popular Bollywood actor with numerous blockbuster hits.</p>
+      <a href="https://en.wikipedia.org/wiki/Salman_Khan" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actors_img/amir.jpg" alt="Aamir_Khan" />
+      <h3>Aamir Khan</h3>
+      <div class="origin-label">India</div>
+      <p>Acclaimed actor and filmmaker known for social themes.</p>
+      <a href="https://en.wikipedia.org/wiki/Aamir_Khan" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actors_img/ranbirkapoor.jpg" alt="Ranbir_Kapoor" />
+      <h3>Ranbir Kapoor</h3>
+      <div class="origin-label">India</div>
+      <p>Young leading Bollywood actor with critical acclaim.</p>
+      <a href="https://en.wikipedia.org/wiki/Ranbir_Kapoor" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actors_img/rajni.jpg" alt="Rajinikanth" />
+      <h3>Rajinikanth</h3>
+      <div class="origin-label">India</div>
+      <p>Superstar of Tamil cinema with massive fan following.</p>
+      <a href="https://en.wikipedia.org/wiki/Rajinikanth" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- Pakistan -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/fawed.jpg" alt="Fawad_Khan" />
+      <h3>Fawad Khan</h3>
+      <div class="origin-label">Pakistan</div>
+      <p>Pakistani actor known for television and films.</p>
+      <a href="https://en.wikipedia.org/wiki/Fawad_Khan" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- Nepal -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/rajesh.jpg" alt="Rajesh_Hamal" />
+      <h3>Rajesh Hamal</h3>
+      <div class="origin-label">Nepal</div>
+      <p>Popular Nepali actor and cultural icon.</p>
+      <a href="https://en.wikipedia.org/wiki/Rajesh_Hamal" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- South Korea -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/leemin.jpg" alt="Lee_Min-ho" />
+      <h3>Lee Min-ho</h3>
+      <div class="origin-label">South Korea</div>
+      <p>Famous South Korean actor and singer.</p>
+      <a href="https://en.wikipedia.org/wiki/Lee_Min-ho" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- China -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/jackie.jpg" alt="Jackie_Chan" />
+      <h3>Jackie Chan</h3>
+      <div class="origin-label">China</div>
+      <p>Internationally acclaimed actor and martial artist.</p>
+      <a href="https://en.wikipedia.org/wiki/Jackie_Chan" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- United States -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/leonardo.jpg" alt="Leonardo_DiCaprio" />
+      <h3>Leonardo DiCaprio</h3>
+      <div class="origin-label">United States</div>
+      <p>Oscar-winning Hollywood actor and environmentalist.</p>
+      <a href="https://en.wikipedia.org/wiki/Leonardo_DiCaprio" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/tomholland.jpg" alt="Tom_Cruise" />
+      <h3>Tom Cruise</h3>
+      <div class="origin-label">United States</div>
+      <p>Famous Hollywood star in action and drama films.</p>
+      <a href="https://en.wikipedia.org/wiki/Tom_Cruise" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/brad.jpg" alt="Brad_Pitt" />
+      <h3>Brad Pitt</h3>
+      <div class="origin-label">United States</div>
+      <p>Iconic actor and film producer.</p>
+      <a href="https://en.wikipedia.org/wiki/Brad_Pitt" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/dwayne.jpg" alt="Dwayne_Johnson" />
+      <h3>Dwayne Johnson</h3>
+      <div class="origin-label">United States</div>
+      <p>Actor, producer, and former wrestler known as The Rock.</p>
+      <a href="https://en.wikipedia.org/wiki/Dwayne_Johnson" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- Germany -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/daniel.jpg" alt="Daniel_Br%C3%BChl" />
+      <h3>Daniel Brühl</h3>
+      <div class="origin-label">Germany</div>
+      <p>Actor known internationally for film and television roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Daniel_Br%C3%BChl" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/moritz.jpg" alt="Moritz_Bleibtreu" />
+      <h3>Moritz Bleibtreu</h3>
+      <div class="origin-label">Germany</div>
+      <p>German actor and director known for various roles.</p>
+      <a href="https://en.wikipedia.org/wiki/Moritz_Bleibtreu" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/til.jpg" alt="Til_Schweiger" />
+      <h3>Til Schweiger</h3>
+      <div class="origin-label">Germany</div>
+      <p>German actor, director, and producer with international career.</p>
+      <a href="https://en.wikipedia.org/wiki/Til_Schweiger" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- Marvel Actors -->
+    <div class="profile-card">
+      <img src="famous-people/actors_img/robert.jpg" alt="Robert_Downey_Jr" />
+      <h3>Robert Downey Jr.</h3>
+      <div class="origin-label">United States</div>
+      <p>Iron Man (Tony Stark)</p>
+      <a href="https://en.wikipedia.org/wiki/Robert_Downey_Jr." target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/chris.jpg" alt="Chris_Evans" />
+      <h3>Chris Evans</h3>
+      <div class="origin-label">United States</div>
+      <p>Captain America (Steve Rogers)</p>
+      <a href="https://en.wikipedia.org/wiki/Chris_Evans" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/thor.jpg" alt="Chris_Hemsworth" />
+      <h3>Chris Hemsworth</h3>
+      <div class="origin-label">Australia</div>
+      <p>Thor</p>
+      <a href="https://en.wikipedia.org/wiki/Chris_Hemsworth" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/hulk.jpg" alt="Mark_Ruffalo" />
+      <h3>Mark Ruffalo</h3>
+      <div class="origin-label">United States</div>
+      <p>Hulk (Bruce Banner)</p>
+      <a href="https://en.wikipedia.org/wiki/Mark_Ruffalo" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/jeremy.jpg" alt="Jeremy_Renner" />
+      <h3>Jeremy Renner</h3>
+      <div class="origin-label">United States</div>
+      <p>Hawkeye (Clint Barton)</p>
+      <a href="https://en.wikipedia.org/wiki/Jeremy_Renner" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/tomholland.jpg" alt="tomholland" />
+      <h3>Tom Holland</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Spider-Man (Peter Parker)</p>
+      <a href="https://en.wikipedia.org/wiki/Tom_Holland" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/strange.jpg" alt="Benedict_Cumberbatch" />
+      <h3>Benedict Cumberbatch</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Doctor Strange (Stephen Strange)</p>
+      <a href="https://en.wikipedia.org/wiki/Benedict_Cumberbatch" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/paul.jpg" alt="Paul_Rudd" />
+      <h3>Paul Rudd</h3>
+      <div class="origin-label">United States</div>
+      <p>Ant-Man (Scott Lang)</p>
+      <a href="https://en.wikipedia.org/wiki/Paul_Rudd" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/chadwick.jpg" alt="Chadwick_Boseman" />
+      <h3>Chadwick Boseman</h3>
+      <div class="origin-label">United States</div>
+      <p>Black Panther (T’Challa)</p>
+      <a href="https://en.wikipedia.org/wiki/Chadwick_Boseman" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/anthony.jpg" alt="Anthony_Mackie" />
+      <h3>Anthony Mackie</h3>
+      <div class="origin-label">United States</div>
+      <p>Falcon (Sam Wilson)</p>
+      <a href="https://en.wikipedia.org/wiki/Anthony_Mackie" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/don.jpg" alt="Don_Cheadle" />
+      <h3>Don Cheadle</h3>
+      <div class="origin-label">United States</div>
+      <p>War Machine (James Rhodes)</p>
+      <a href="https://en.wikipedia.org/wiki/Don_Cheadle" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/sebastian.jpg" alt="Sebastian_Stan" />
+      <h3>Sebastian Stan</h3>
+      <div class="origin-label">United States</div>
+      <p>Winter Soldier (Bucky Barnes)</p>
+      <a href="https://en.wikipedia.org/wiki/Sebastian_Stan" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/henry.jpg" alt="Superman" />
+      <h3>Superman</h3>
+      <div class="origin-label">USA / Krypton</div>
+      <p>The Man of Steel, protector of Earth.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/brucewayne.jpg" alt="Batman" />
+      <h3>Batman</h3>
+      <div class="origin-label">USA</div>
+      <p>The Dark Knight of Gotham City.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/jason.jpg" alt="Aquaman" />
+      <h3>Aquaman</h3>
+      <div class="origin-label">Atlantis</div>
+      <p>The King of Atlantis and the Seven Seas.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/ezra.jpg" alt="The Flash" />
+      <h3>The Flash</h3>
+      <div class="origin-label">USA</div>
+      <p>The fastest man alive, protector of Central City.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/ryan.jpg" alt="" />
+      <h3>Green Lantern</h3>
+      <div class="origin-label">USA</div>
+      <p>Member of the intergalactic Green Lantern Corps.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/ray.jpg" alt="Cyborg" />
+      <h3>Cyborg</h3>
+      <div class="origin-label">USA</div>
+      <p>Half-human, half-machine superhero.</p>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/actors_img/billy.jpg" alt="Shazam" />
+      <h3>Shazam</h3>
+      <div class="origin-label">USA</div>
+      <p>Teen with the power of gods.</p>
+    </div>
+  </section>
+  <footer>
+    <p>© 2025 FamousWorld | Global Actors</p>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Profilix – Sign In</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="icon" href="favicon.ico" />
+  <style>
+    body {
+      background:
+        linear-gradient(120deg, #f5fafdcc 0%, #e2eefe99 60%, #e8eeffcc 100%),
+        url('home_img/intro-bg.jpg') center center/cover no-repeat fixed;
+      min-height: 100vh; margin:0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      display:flex; flex-direction:column; justify-content:center; align-items:center;
+      animation: fadeIn 0.7s;
+      position:relative;
+    }
+    @keyframes fadeIn { 0% { opacity:0.25; } 100% { opacity:1; } }
+    .main-container {
+      background: rgba(255,255,255,.97);
+      border-radius: 34px;
+      box-shadow:0 8px 48px #b0cfff3f, 0 1.5px 20px #bae0ff33;
+      max-width: 950px; width:96vw;
+      padding: 45px 24px 36px 24px;
+      display: flex; flex-wrap: wrap; align-items:center; justify-content: center;
+      gap: 38px; position:relative;
+      transition: box-shadow .22s;
+      animation: flyin .7s cubic-bezier(.4,1.2,.45,1.01);
+      margin-top: 4vh; margin-bottom:3vh;
+    }
+    @keyframes flyin { from{transform:translateY(80px);opacity:0;} to{transform:none;opacity:1;} }
+    .main-container:hover { box-shadow:0 8px 60px #81c5ffc7, 0 1.5px 25px #bae0ff44; }
+    .left-side { min-width: 210px; flex:1; margin-bottom:14px; display:flex;flex-direction:column;align-items:center;justify-content:center;}
+    .profilix-logo {
+      display: flex; align-items: center; gap: 12px; font-size:2.3em; font-weight:900; letter-spacing:-2px;
+      color: #017afe; margin-bottom:7px; animation: colorShift 3s infinite alternate;
+    }
+    @keyframes colorShift {
+      0% { color: #017afe; }
+      100% { color: #14c3fa; }
+    }
+    .hero-svg {
+      width: 48px; height: 48px; margin-bottom: 10px;
+      filter: drop-shadow(0px 5px 12px #abe2f6c7);
+      animation:pulseGlow 2.1s infinite alternate;
+    }
+    @keyframes pulseGlow { 0% {filter:drop-shadow(0 0 0 #99f2ff60);} 100% {filter:drop-shadow(0 2px 20px #3ad6fa40) brightness(1.08);} }
+    .main-heading { font-size:1.65em;color:#1b2f50;font-weight:700;margin:25px 0 11px 0;text-align:center;letter-spacing:-1px;}
+    .intro-text { color:#3c475f;font-size:1.07em;margin-bottom:12px;max-width:340px;text-align:center;line-height:1.49;}
+    .right-side { min-width:285px;flex:1.1;max-width:400px; }
+    .sign-form {background:transparent;box-shadow:none;padding:0;}
+    .avatar-upload {display:flex;align-items:center;gap:15px;margin-bottom:12px;}
+    .avatar-frame {width:64px;height:64px;border-radius:50%;border:2.5px solid #98dbfd;background:linear-gradient(120deg,#f3fcff,#e6f9ff);overflow:hidden;position:relative;animation:avatarBreath 2.4s infinite alternate;}
+    @keyframes avatarBreath { 0%{ box-shadow:0 0 0 #03f0f000;} 100%{ box-shadow:0 5px 15px #6de4ff3c;} }
+    .avatar-frame img{width:100%;height:100%;object-fit:cover;}
+    .avatar-edit-label{margin-left:10px;color:#0170ce;font-size:.99em;cursor:pointer;text-decoration:underline;transition:color .11s;}
+    .avatar-edit-label:hover{color:#00aaff;}
+    .float-group{position:relative;margin-bottom:18px;}
+    .float-group input{
+      width:100%;padding:12px 13px 12px 12px;font-size:1.12em;border-radius:10px;border: 1.5px solid #badeeb;
+      outline:none;background:#f4f8fa;transition:border .14s, box-shadow .17s;
+    }
+    .float-group input:focus{border: 1.7px solid #14a8e1; background:#fbffff;box-shadow: 0 2px 12px #a0e3fc53;}
+    .float-group label {
+      position:absolute;left:12px;top:13px;color:#5a7bae;pointer-events:none;
+      transition:transform .15s, font-size .13s, color .14s;
+      background:transparent;font-weight:600;font-size:.99em;
+    }
+    .float-group input:focus+label,
+    .float-group input:not(:placeholder-shown)+label{
+      transform:translateY(-1.26em) scale(.92);
+      color:#00aaff;font-size:.96em;background:#fff;padding:2px 7px;border-radius:8px;font-weight:700;
+    }
+    .show-pass-btn {
+      position:absolute; right:7px; top:14px;background:none;border:none;color:#00aaff;font-size:1em;cursor:pointer;z-index:2;
+    }
+    .forgot-link {display:block;margin-bottom:7px;margin-top:-10px;color:#1976d2;text-decoration:none;font-size:.97em;}
+    .sign-form .main-btn {
+      background: linear-gradient(90deg,#02b1fa 10%,#2f8bee 90%);
+      color: #fff; border:none; border-radius:8px; width:100%; padding:13px 0;
+      font-size:1.09em;font-weight:700;margin:13px 0 0 0;
+      box-shadow:0 2px 7px #00b3fa13; transition: background .14s, box-shadow .12s, transform .12s;
+      letter-spacing:.5px;
+    }
+    .sign-form .main-btn:hover,.sign-form .main-btn:focus{background:#048afb;box-shadow:0 5px 15px #1eaffc19;transform:scale(1.017);}
+    .google-btn {
+      background:#fff; color:#2578f2; border:1.7px solid #98caf7;
+      border-radius:7px; width:100%; padding:11px 0; font-size:.97em; font-weight:600;margin:9px 0 2px 0;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+      transition:border .12s, background .13s; box-shadow:0 1px 4px #11bdfa10;
+    }
+    .google-btn img{height:1.1em;}
+    .google-btn:hover {background:#f1faff;}
+    .guest-btn {
+      background: #e8f1fd; color: #2578b2; border:none; border-radius:7px; padding:11px 0; width:100%; font-size:.97em; font-weight:600; margin-top:8px;
+      cursor:pointer; transition:background .12s; box-shadow:0 1px 4px #baecea1c;
+    }
+    .guest-btn:hover{background:#c8eafd;}
+    .form-error {color:#e53935;font-size:.97em;margin:2px 0 8px 0; min-height:18px;}
+    .helper-links {
+      margin-top:19px;display:flex;justify-content: flex-end;align-items:center;font-size:.97em;
+    }
+    .helper-links a {color:#1976d2;text-decoration:none;font-weight:600;padding-left:11px;}
+    .helper-links a:hover{ text-decoration:underline;}
+    .lang-select {
+      position: absolute; left:22px; top:22px;z-index:11;
+      background:#f7fcfe; border-radius:8px; border:1px solid #b1e6f7;
+      font-size:.99em; padding:6px 28px 6px 9px; color:#1689b9; font-weight:600;
+      box-shadow:0 2px 6px #c5f5ff15; outline:none; cursor:pointer;
+    }
+    @media (max-width:1024px){.main-container{max-width:99vw;gap:18px;padding:18px 2vw 24px 2vw;}}
+    @media (max-width:600px){
+      .main-container{flex-direction:column;align-items:center;gap:8px;padding:4vw 0vw;}
+      .left-side{margin-bottom:2px;}
+      .profilix-logo{font-size:1.1em;}
+      .main-heading{font-size:.97em;}
+      .right-side{max-width:99vw;flex:unset;}
+      .lang-select{position:static;display:block;margin:0 auto 16px auto;left:unset;top:unset;}
+    }
+  </style>
+</head>
+<body>
+  <select class="lang-select" id="langSelect"></select>
+  <main class="main-container">
+    <section class="left-side">
+      <span class="hero-svg">
+        <svg width="48" height="48" viewBox="0 0 56 56">ircle cx="28" cy="28" r="26" fill="#cfefff"/><path d="M46 30A18 18 0 1 1 30 10" fill="#fff" opacity=".37"/>ircle cx="28" cy="28" r="16" fill="#2cc6fa" opacity="0.81"><animate attributeName="r" from="16" to="12" dur="2s" repeatCount="indefinite" direction="alternate"/></circle>ircle cx="36" cy="19" r="6" fill="#ffd15c" opacity="0.83"><animate attributeName="cy" from="19" to="13" dur="2.2s" repeatCount="indefinite" direction="alternate"/></circle></svg>
+      </span>
+      <div class="profilix-logo" id="profilixLogo">
+        Profilix
+      </div>
+      <div class="main-heading" id="mainHeading">Sign in to Profilix</div>
+      <div class="intro-text" id="introText">
+        One sign-in for your bookmarks, dashboard, notes, and more—anywhere you use Profilix.
+      </div>
+    </section>
+    <section class="right-side">
+      <form class="sign-form" onsubmit="return handleLogin(event)">
+        <div class="avatar-upload">
+          <div class="avatar-frame" id="avatarFrame">
+            <img src="https://emojiapi.dev/api/v1/1f464/64.png" alt="User Avatar" id="avatarImg">
+          </div>
+          <label for="avatarInput" class="avatar-edit-label" id="avatarLabel">Avatar
+            <input type="file" id="avatarInput" accept="image/*" onchange="previewAvatar(event)" style="display:none;">
+          </label>
+        </div>
+        <div class="float-group">
+          <input type="email" id="email" required placeholder=" " autocomplete="username">
+          <label for="email" id="emailLabel">Email address</label>
+        </div>
+        <div class="float-group">
+          <input type="password" id="password" required placeholder=" " autocomplete="current-password">
+          <label for="password" id="passwordLabel">Password</label>
+          <button type="button" class="show-pass-btn" onclick="togglePass()">👁️</button>
+        </div>
+        <div class="form-error" id="formError"></div>
+        <a class="forgot-link" id="forgotLink" href="#">Forgot email?</a>
+        <button class="main-btn" type="submit" id="mainBtn">Sign In</button>
+        <button class="google-btn" type="button" onclick="alert('Google sign-in coming soon!')">
+          <img src="https://upload.wikimedia.org/wikipedia/commons/5/53/Google_%22G%22_Logo.svg" alt>Sign in with Google
+        </button>
+        <button class="guest-btn" type="button" id="guestBtn" onclick="window.location.href='index.html'">
+          Continue as Guest
+        </button>
+        <div class="helper-links">
+          <a href="register.html" id="createAccountLink">Create account</a>
+        </div>
+      </form>
+    </section>
+  </main>
+  <script>
+    // --- Language dictionary
+    const languages = [
+      {code:"en",name:"English"},{code:"es",name:"Español"},{code:"zh",name:"中文"},
+      {code:"hi",name:"हिन्दी"},{code:"ar",name:"العربية"},{code:"fr",name:"Français"},
+      {code:"ru",name:"Русский"},{code:"pt",name:"Português"},{code:"bn",name:"বাংলা"},
+      {code:"de",name:"Deutsch"},{code:"ja",name:"日本語"},{code:"pa",name:"ਪੰਜਾਬੀ"},
+      {code:"jv",name:"Basa Jawa"},{code:"ko",name:"한국어"},{code:"tr",name:"Türkçe"},
+      {code:"vi",name:"Tiếng Việt"},{code:"it",name:"Italiano"},{code:"ur",name:"اُردُو"},
+      {code:"fa",name:"فارسی"},{code:"ta",name:"தமிழ்"}
+    ];
+    // UI translations (main labels/buttons)
+    const i18n = {
+      en: {
+        profilix:"Profilix", heading:"Sign in to Profilix", intro:"One sign-in for your bookmarks, dashboard, notes, and more—anywhere you use Profilix.",
+        avatar:"Avatar", email:"Email address", password:"Password", forgot:"Forgot email?", signin:"Sign In", google:"Sign in with Google", guest:"Continue as Guest", create:"Create account"
+      },
+      es: {
+        profilix:"Profilix", heading:"Iniciar sesión en Profilix", intro:"Un solo acceso a tus marcadores, panel, notas y más, desde cualquier lugar.",
+        avatar:"Avatar", email:"Correo electrónico", password:"Contraseña", forgot:"¿Olvidaste el correo?", signin:"Iniciar sesión", google:"Iniciar sesión con Google", guest:"Continuar como invitado", create:"Crear cuenta"
+      },
+      zh: {
+        profilix:"Profilix", heading:"登录Profilix", intro:"一处登录即可在各设备访问你的书签、面板和笔记。",
+        avatar:"头像", email:"电子邮件地址", password:"密码", forgot:"忘记电子邮件？", signin:"登录", google:"使用Google登录", guest:"以访客身份继续", create:"创建帐户"
+      },
+      hi: {
+        profilix:"प्रोफिलिक्स", heading:"प्रोफिलिक्स में साइन इन करें", intro:"अब सभी डिवाइस पर अपने बुकमार्क, डैशबोर्ड, नोट्स के लिए एक ही लॉगिन!",
+        avatar:"अवतार", email:"ईमेल पता", password:"पासवर्ड", forgot:"ईमेल भूल गए?", signin:"साइन इन", google:"Google से साइन इन करें", guest:"मेहमान के रूप में जारी रखें", create:"खाता बनाएँ"
+      },
+      ar: {
+        profilix:"بروفليكس", heading:"تسجيل الدخول إلى بروفليكس", intro:"تسجيل دخول واحد لكل إشاراتك وملفاتك في أي مكان.",
+        avatar:"الصورة الرمزية", email:"البريد الإلكتروني", password:"كلمة المرور", forgot:"نسيت البريد؟", signin:"تسجيل الدخول", google:"الدخول عبر Google", guest:"الدخول كضيف", create:"إنشاء حساب"
+      },
+      fr: {
+        profilix:"Profilix", heading:"Connectez-vous à Profilix", intro:"Un accès unique à vos favoris, tableau de bord et notes, partout.",
+        avatar:"Avatar", email:"Adresse e-mail", password:"Mot de passe", forgot:"E-mail oublié ?", signin:"Se connecter", google:"Connexion Google", guest:"Continuer en tant qu'invité", create:"Créer un compte"
+      },
+      ru: {
+        profilix:"Профиликс", heading:"Войти в Профиликс", intro:"Один вход для закладок, панели, заметок на всех устройствах.",
+        avatar:"Аватар", email:"Электронная почта", password:"Пароль", forgot:"Забыли почту?", signin:"Войти", google:"Войти через Google", guest:"Войти как гость", create:"Создать аккаунт"
+      },
+      pt: {
+        profilix:"Profilix", heading:"Entrar no Profilix", intro:"Uma única entrada para seus favoritos, painel e notas em todos dispositivos.",
+        avatar:"Avatar", email:"E-mail", password:"Senha", forgot:"Esqueceu o e-mail?", signin:"Entrar", google:"Entrar com Google", guest:"Continuar como convidado", create:"Criar conta"
+      },
+      bn: {
+        profilix:"প্রোফিলিক্স", heading:"প্রোফিলিক্স-এ সাইন ইন করুন", intro:"ইচ্ছেমতো যেকোনো ডিভাইসে বুকমার্ক, ড্যাশবোর্ড, নোটস - এক লগইনে!",
+        avatar:"অ্যাভাটার", email:"ইমেইল ঠিকানা", password:"পাসওয়ার্ড", forgot:"ইমেইল ভুলে গেছেন?", signin:"সাইন ইন", google:"Google-এ সাইন ইন করুন", guest:"গেস্ট হিসাবে চালিয়ে যান", create:"অ্যাকাউন্ট তৈরি করুন"
+      },
+      de: {
+        profilix:"Profilix", heading:"Bei Profilix anmelden", intro:"Ein Login für Lesezeichen, Dashboard, Notizen – überall.",
+        avatar:"Avatar", email:"E-Mail-Adresse", password:"Passwort", forgot:"E-Mail vergessen?", signin:"Anmelden", google:"Mit Google anmelden", guest:"Als Gast fortfahren", create:"Konto erstellen"
+      },
+      ja: {
+        profilix:"Profilix", heading:"Profilixにサインイン", intro:"すべての端末でブックマークやダッシュボード、ノートへアクセス。",
+        avatar:"アバター", email:"メールアドレス", password:"パスワード", forgot:"メールアドレスを忘れた場合", signin:"サインイン", google:"Googleでサインイン", guest:"ゲストとして続行", create:"アカウント作成"
+      },
+      pa: {
+        profilix:"ਪ੍ਰੋਫਿਲਿਕਸ", heading:"ਪ੍ਰੋਫਿਲਿਕਸ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ", intro:"ਖੁਦ ਦੇ ਸਮਾਰਟ ਉਪਕਰਨ ਉੱਤੇ ਪਹਿਲਾਂ ਵਾਰ ਆਪਣੀਆਂ ਸੰਭਾਲ/ਨੋਟਸ ਲਈ ਇਕ ਹੀ ਲੌਗਇਨ!",
+        avatar:"ਐਵਟਾਰ", email:"ਈਮੇਲ ਐਡਰੈੱਸ", password:"ਪਾਸਵਰਡ", forgot:"ਈਮੇਲ ਭੁੱਲ ਗਏ?", signin:"ਸਾਈਨ ਇਨ", google:"Google ਨਾਲ ਸਾਈਨ ਇਨ ਕਰੋ", guest:"ਮਹਿਮਾਨ ਵਜੋਂ ਜਾਰੀ ਰੱਖੋ", create:"ਅਕਾਊਂਟ ਬਣਾਓ"
+      },
+      jv: {
+        profilix:"Profilix", heading:"Mlebu Profilix", intro:"Siji mlebu kanggo tandha, dasbor, cathetan ing piranti endi wae.",
+        avatar:"Avatar", email:"Alamat email", password:"Sandi", forgot:"Lali email?", signin:"Mlebu", google:"Mlebu nganggo Google", guest:"Terusake dadi tamu", create:"Gawe akun"
+      },
+      ko: {
+        profilix:"프로필릭스", heading:"프로필릭스에 로그인", intro:"책갈피, 대시보드, 노트에 한 번에 로그인!",
+        avatar:"아바타", email:"이메일 주소", password:"비밀번호", forgot:"이메일을 잊으셨나요?", signin:"로그인", google:"Google로 로그인", guest:"게스트로 계속하기", create:"계정 만들기"
+      },
+      tr: {
+        profilix:"Profilix", heading:"Profilix'e giriş yap", intro:"Tüm cihazlarda yer imleri, panel, notlar için tek giriş.",
+        avatar:"Avatar", email:"E-posta adresi", password:"Şifre", forgot:"E-posta unutuldu mu?", signin:"Giriş yap", google:"Google ile giriş yap", guest:"Misafir olarak devam et", create:"Hesap oluştur"
+      },
+      vi: {
+        profilix:"Profilix", heading:"Đăng nhập Profilix", intro:"Một lần đăng nhập, mọi dấu trang, bảng điều khiển, ghi chú.",
+        avatar:"Ảnh đại diện", email:"Địa chỉ email", password:"Mật khẩu", forgot:"Quên email?", signin:"Đăng nhập", google:"Đăng nhập bằng Google", guest:"Tiếp tục với tư cách khách", create:"Tạo tài khoản"
+      },
+      it: {
+        profilix:"Profilix", heading:"Accedi a Profilix", intro:"Un solo accesso per segnalibri, dashboard, note ovunque.",
+        avatar:"Avatar", email:"Indirizzo email", password:"Password", forgot:"Email dimenticata?", signin:"Accedi", google:"Accedi con Google", guest:"Continua come ospite", create:"Crea account"
+      },
+      ur: {
+        profilix:"پروفیلکس", heading:"پروفیلکس میں سائن ان کریں", intro:"ایک لاگ ان سے اپنے بُک مارکس، ڈیش بورڈ، نوٹس تک رسائی حاصل کریں.",
+        avatar:"اوتار", email:"ای میل ایڈریس", password:"پاس ورڈ", forgot:"ای میل بھول گئے؟", signin:"سائن ان کریں", google:"Google کے ساتھ سائن ان کریں", guest:"بطور مہمان جاری رکھیں", create:"اکاؤنٹ بنائیں"
+      },
+      fa: {
+        profilix:"پروفیلکس", heading:"ورود به پروفیلکس", intro:"یک ورود برای علاقه‌مندی‌ها، داشبورد و یادداشت‌ها در همه دستگاه‌ها.",
+        avatar:"آواتار", email:"آدرس ایمیل", password:"گذرواژه", forgot:"ایمیل را فراموش کرده‌اید؟", signin:"ورود", google:"ورود با گوگل", guest:"ادامه به عنوان مهمان", create:"ساخت حساب"
+      },
+      ta: {
+        profilix:"பிரோஃபிலிக்ஸ்", heading:"பிரோஃபிலிக்ஸ் இல் உள்நுழைக", intro:"புத்தகக்குறிகள், டாஷ்போர்டு, குறிப்புகள்—all devices மூலம் ஒரு உள்ளீடு!",
+        avatar:"அவதார்", email:"மின்னஞ்சல் முகவரி", password:"கடவுச்சொல்", forgot:"மின்னஞ்சலை மறந்துவிட்டீர்களா?", signin:"உள்நுழைக", google:"Google மூலம் உள்நுழைக", guest:"விருந்தினராக தொடர்க", create:"கணக்கு உருவாக்கவும்"
+      }
+    };
+
+    function switchLang(code) {
+      const lang = i18n[code] || i18n.en;
+      document.getElementById('profilixLogo').textContent = lang.profilix;
+      document.getElementById('mainHeading').textContent = lang.heading;
+      document.getElementById('introText').textContent = lang.intro;
+      document.getElementById('avatarLabel').textContent = lang.avatar;
+      document.getElementById('emailLabel').textContent = lang.email;
+      document.getElementById('passwordLabel').textContent = lang.password;
+      document.getElementById('forgotLink').textContent = lang.forgot;
+      document.getElementById('mainBtn').textContent = lang.signin;
+      document.querySelector('.google-btn').lastChild.textContent = lang.google;
+      document.getElementById('guestBtn').textContent = lang.guest;
+      document.getElementById('createAccountLink').textContent = lang.create;
+      document.documentElement.lang = code; // sets <html lang="..">
+    }
+
+    // Populate language selector
+    const langSel = document.getElementById("langSelect");
+    languages.forEach(l => {
+      const opt = document.createElement('option');
+      opt.value = l.code;
+      opt.textContent = l.name;
+      langSel.appendChild(opt);
+    });
+    langSel.value = "en";
+
+    langSel.onchange = e => switchLang(e.target.value);
+    window.onload = () => switchLang(langSel.value);
+
+    // Avatar preview and form logic (unchanged)
+    function previewAvatar(event){
+      const file = event.target.files[0];
+      if(file){
+        const reader = new FileReader();
+        reader.onload = function(e){ document.getElementById('avatarImg').src = e.target.result; };
+        reader.readAsDataURL(file);
+      }
+    }
+    function togglePass() {
+      const p = document.getElementById('password');
+      p.type = (p.type === "password") ? "text" : "password";
+    }
+    async function handleLogin(e){
+      e.preventDefault();
+      const email = document.getElementById("email").value.trim();
+      const pass = document.getElementById("password").value;
+      const errorBox = document.getElementById("formError");
+      const mainBtn = document.getElementById("mainBtn");
+      mainBtn.disabled = true; mainBtn.textContent="...";
+      setTimeout(function(){ mainBtn.disabled=false; mainBtn.textContent="Sign In"; },420);
+      if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){
+        errorBox.textContent = "Enter a valid email address."; return false;
+      } else if(pass.length<5){
+        errorBox.textContent = "Password must be at least 5 characters."; return false;
+      }
+      errorBox.textContent = "";
+      // DEMO: Replace with real API call.
+      setTimeout(function(){window.location.href="index.html";},500);
+      return false;
+    }
+  </script>
+</body>
+</html>

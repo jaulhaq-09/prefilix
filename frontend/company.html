@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Companies - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchCompanies() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">FamousWorld 🌍</h1>
+  </header>
+
+  <section class="hero company-hero">
+    <h2>Top Global Companies</h2>
+    <p>Explore leading companies driving innovation worldwide.</p>
+  </section>
+
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search companies..." onkeyup="searchCompanies()" />
+  </section>
+
+  <section class="profile-grid">
+    <div class="profile-card">
+      <img src="famous-people/company_img/nvdia.png" alt="Nvidia Logo" />
+      <h3>Nvidia</h3>
+      <div class="origin-label">USA</div>
+      <p>Leading GPU and AI computing company.</p>
+      <a href="https://www.nvidia.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/tesla.png" alt="Tesla Logo" />
+      <h3>Tesla</h3>
+      <div class="origin-label">USA</div>
+      <p>Electric vehicles, energy storage and solar company.</p>
+      <a href="https://www.tesla.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/apple.png" alt="Apple Logo" />
+      <h3>Apple</h3>
+      <div class="origin-label">USA</div>
+      <p>Innovator in consumer electronics, software and services.</p>
+      <a href="https://www.apple.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/google.png" alt="Google Logo" />
+      <h3>Google</h3>
+      <div class="origin-label">USA</div>
+      <p>Global technology leader in search, AI, and cloud.</p>
+      <a href="https://www.google.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/amazon.png" alt="Amazon Logo" />
+      <h3>Amazon</h3>
+      <div class="origin-label">USA</div>
+      <p>World's largest online marketplace and cloud provider.</p>
+      <a href="https://www.amazon.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/microsoft.png" alt="Microsoft Logo" />
+      <h3>Microsoft</h3>
+      <div class="origin-label">USA</div>
+      <p>Pioneer in software, cloud computing, and AI.</p>
+      <a href="https://www.microsoft.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/facebook.jpg" alt="Meta Platforms (Facebook)" />
+      <h3>Meta Platforms (Facebook)</h3>
+      <div class="origin-label">USA</div>
+      <p>Leader in social media and virtual reality technology.</p>
+      <a href="https://about.meta.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/intel.png" alt="Intel Logo" />
+      <h3>Intel</h3>
+      <div class="origin-label">USA</div>
+      <p>Global semiconductor and CPU manufacturer.</p>
+      <a href="https://www.intel.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/samsung.png" alt="Samsung Logo" />
+      <h3>Samsung</h3>
+      <div class="origin-label">South Korea</div>
+      <p>Leading electronics, semiconductor and mobile manufacturer.</p>
+      <a href="https://www.samsung.com" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/alpha.jpg" alt="Alphabet Inc. Logo" />
+      <h3>Alphabet Inc.</h3>
+      <div class="origin-label">USA</div>
+      <p>Parent company of Google and other divisions.</p>
+      <a href="https://abc.xyz" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/company_img/saudi.png" alt="Saudi Aramco Logo" />
+      <h3>Saudi Aramco</h3>
+      <div class="origin-label">Saudi Arabia</div>
+      <p>World's largest oil & gas company, global leader in energy production.</p>
+      <a href="https://www.aramco.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/jp.png" alt="JPMorgan Chase Logo" />
+      <h3>JPMorgan Chase</h3>
+      <div class="origin-label">USA</div>
+      <p>Global leader in banking and financial services.</p>
+      <a href="https://www.jpmorganchase.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/bhhs.png" alt="Berkshire Hathaway Logo" />
+      <h3>Berkshire Hathaway</h3>
+      <div class="origin-label">USA</div>
+      <p>Multinational conglomerate holding company led by Warren Buffett.</p>
+      <a href="https://www.berkshirehathaway.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/icbc.png" alt="ICBC Logo" />
+      <h3>ICBC</h3>
+      <div class="origin-label">China</div>
+      <p>Industrial and Commercial Bank of China, world’s largest by assets.</p>
+      <a href="https://www.icbc-ltd.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/exxon.jpeg" alt="ExxonMobil Logo" />
+      <h3>ExxonMobil</h3>
+      <div class="origin-label">USA</div>
+      <p>Major multinational oil & gas corporation.</p>
+      <a href="https://corporate.exxonmobil.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/toyota.png" alt="Toyota Logo" />
+      <h3>Toyota</h3>
+      <div class="origin-label">Japan</div>
+      <p>Global automotive leader and pioneer in hybrid vehicles.</p>
+      <a href="https://global.toyota" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/uh.jpeg" alt="UnitedHealth Group Logo" />
+      <h3>UnitedHealth Group</h3>
+      <div class="origin-label">USA</div>
+      <p>Largest healthcare company by revenue globally.</p>
+      <a href="https://www.unitedhealthgroup.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/costco.png" alt="Costco Logo" />
+      <h3>Costco Wholesale</h3>
+      <div class="origin-label">USA</div>
+      <p>Global membership warehouse club and retail leader.</p>
+      <a href="https://www.costco.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/tsmc.png" alt="TSMC Logo" />
+      <h3>TSMC</h3>
+      <div class="origin-label">Taiwan</div>
+      <p>Taiwan Semiconductor Manufacturing Company, global chip foundry leader.</p>
+      <a href="https://www.tsmc.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/tesco.png" alt="Tesco Logo" />
+      <h3>Tesco</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>One of the world’s largest grocery and general merchandise retailers.</p>
+      <a href="https://www.tesco.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/hcl.jpeg" alt="HCL Technologies Logo" />
+      <h3>HCL Technologies</h3>
+      <div class="origin-label">India</div>
+      <p>Multi-national IT services and consulting company.</p>
+      <a href="https://www.hcltech.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/infosys.png" alt="Infosys Logo" />
+      <h3>Infosys</h3>
+      <div class="origin-label">India</div>
+      <p>Leading global IT consulting and services firm.</p>
+      <a href="https://www.infosys.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/anthro.png" alt="Anthropic Logo" />
+      <h3>Anthropic</h3>
+      <div class="origin-label">USA</div>
+      <p>Leading AI safety and research company.</p>
+      <a href="https://www.anthropic.com" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/company_img/openai.png" alt="OpenAI Logo" />
+      <h3>OpenAI</h3>
+      <div class="origin-label">USA</div>
+      <p>Artificial intelligence research and deployment company, developer of ChatGPT.</p>
+      <a href="https://www.openai.com" target="_blank">Official Site</a>
+    </div>
+    
+  </section>
+
+  <footer><p>© 2025 FamousWorld | Leading Companies</p></footer>
+</body>
+</html>

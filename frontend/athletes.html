@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Athletes - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchAthletes() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+  <section class="hero athlete-hero">
+    <h2>Sports Legends</h2>
+    <p>Discover the champions who have shaped the world of sports.</p>
+  </section>
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search athletes..." onkeyup="searchAthletes()" />
+  </section>
+  <section class="profile-grid">
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/usian.jpg" alt="usainbolt" />
+      <h3>Usain Bolt</h3>
+      <p>Jamaican sprinter, fastest man in the world.</p>
+      <a href="https://www.usainbolt.com/" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/michael.jpeg" alt="Michael Jordan" />
+      <h3>Michael Jordan</h3>
+      <p>Legendary American basketball player, six-time NBA champion.</p>
+      <a href="https://www.nike.com/launch/t/michael-jordan" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/messi.jpeg" alt="Lionel Messi" />
+      <h3>Lionel Messi</h3>
+      <p>Argentinian football superstar, multiple-time Ballon d'Or winner.</p>
+      <a href="https://www.fcbarcelona.com/en/football/first-team/players/4974/lionel-messi" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/roger.jpeg" alt="Roger Federer" />
+      <h3>Roger Federer</h3>
+      <p>Swiss tennis legend with 20 Grand Slam titles.</p>
+      <a href="https://www.rogerfederer.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/muhammad.jpeg" alt="Muhammad Ali" />
+      <h3>Muhammad Ali</h3>
+      <p>Iconic American boxer and three-time world heavyweight champion.</p>
+      <a href="https://muhammadali.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/simon.jpeg" alt="Simone Biles" />
+      <h3>Simone Biles</h3>
+      <p>American gymnast, most decorated in World Championship history.</p>
+      <a href="https://www.simonebiles.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/manny.jpeg" alt="Manny Pacquiao" />
+      <h3>Manny Pacquiao</h3>
+      <p>Philippine boxing superstar and senator.</p>
+      <a href="https://mannypacquiao.ph/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/michaelph.jpeg" alt="Michael Phelps" />
+      <h3>Michael Phelps</h3>
+      <p>American swimmer, most decorated Olympian of all time.</p>
+      <a href="https://michaelphelps.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/tiger.jpeg" alt="Tiger Woods" />
+      <h3>Tiger Woods</h3>
+      <p>American golf legend, multiple-time Masters champion.</p>
+      <a href="https://www.tigerwoods.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/naomi.jpeg" alt="Naomi Osaka" />
+      <h3>Naomi Osaka</h3>
+      <p>Japanese tennis sensation and Grand Slam winner.</p>
+      <a href="https://naomiosaka.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/crist.jpeg" alt="Ronaldo" />
+      <h3>Cristiano Ronaldo</h3>
+      <p>Portuguese football star, known worldwide for his skill.</p>
+      <a href="https://www.cristianoronaldo.com/" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/pele.jpeg" alt="Pelé" />
+      <h3>Pelé</h3>
+      <p>Legendary Brazilian footballer, three-time World Cup winner.</p>
+      <a href="https://en.wikipedia.org/wiki/Pel%C3%A9" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/mike.jpeg" alt="Mike Tyson" />
+      <h3>Mike Tyson</h3>
+      <p>Famous American heavyweight boxing champion.</p>
+      <a href="https://en.wikipedia.org/wiki/Mike_Tyson" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/novak.jpeg" alt="Novak Djokovic" />
+      <h3>Novak Djokovic</h3>
+      <p>Serbian tennis star with multiple Grand Slam titles.</p>
+      <a href="https://en.wikipedia.org/wiki/Novak_Djokovic" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/steve.jpeg" alt="Steve Nash" />
+      <h3>Steve Nash</h3>
+      <p>Canadian NBA Hall of Fame basketball player and coach.</p>
+      <a href="https://en.wikipedia.org/wiki/Steve_Nash" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/mia.jpeg" />
+      <h3>Mia Hamm</h3>
+      <p>Pioneering American soccer player and World Cup champion.</p>
+      <a href="https://en.wikipedia.org/wiki/Mia_Hamm" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/leborn.jpeg" alt="LeBron James" />
+      <h3>LeBron James</h3>
+      <p>American basketball superstar and 4-time NBA champion.</p>
+      <a href="https://en.wikipedia.org/wiki/LeBron_James" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/kylian.jpeg" alt="Kylian Mbappé" />
+      <h3>Kylian Mbappé</h3>
+      <p>French football sensation and World Cup winner.</p>
+      <a href="https://en.wikipedia.org/wiki/Kylian_Mbapp%C3%A9" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/sergio.jpeg" alt="Sergio Ramos" />
+      <h3>Sergio Ramos</h3>
+      <p>Renowned Spanish football defender and captain.</p>
+      <a href="https://en.wikipedia.org/wiki/Sergio_Ramos" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/steffi.jpeg" alt="Steffi Graf" />
+      <h3>Steffi Graf</h3>
+      <p>German tennis legend, winner of 22 Grand Slam titles.</p>
+      <a href="https://en.wikipedia.org/wiki/Steffi_Graf" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/tony.jpeg" alt="Tony Hawk" />
+      <h3>Tony Hawk</h3>
+      <p>Legendary American professional skateboarder.</p>
+      <a href="https://en.wikipedia.org/wiki/Tony_Hawk" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/caroline.jpeg" alt="Caroline Wozniacki" />
+      <h3>Caroline Wozniacki</h3>
+      <p>Danish former world No. 1 tennis player.</p>
+      <a href="https://en.wikipedia.org/wiki/Caroline_Wozniacki" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/andy.jpeg" alt="Andy Murray" />
+      <h3>Andy Murray</h3>
+      <p>Scottish tennis player, three-time Grand Slam champion.</p>
+      <a href="https://en.wikipedia.org/wiki/Andy_Murray" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/diego.jpeg" alt="Diego Maradona" />
+      <h3>Diego Maradona</h3>
+      <p>Argentinian football legend, one of the greatest players of all time.</p>
+      <a href="https://en.wikipedia.org/wiki/Diego_Maradona" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/abby.jpeg" alt="Abby Wambach" />
+      <h3>Abby Wambach</h3>
+      <p>American soccer legend and Olympic gold medalist.</p>
+      <a href="https://en.wikipedia.org/wiki/Abby_Wambach" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/carli.jpeg" alt="Carli Lloyd" />
+      <h3>Carli Lloyd</h3>
+      <p>American soccer player and two-time FIFA Women’s World Cup champion.</p>
+      <a href="https://en.wikipedia.org/wiki/Carli_Lloyd" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/chris.jpeg" alt="Chris Evert" />
+      <h3>Chris Evert</h3>
+      <p>American tennis Hall of Famer with 18 Grand Slams.</p>
+      <a href="https://en.wikipedia.org/wiki/Chris_Evert" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/tim.jpeg" alt="Tim Henman" />
+      <h3>Tim Henman</h3>
+      <p>British retired tennis player, former world No. 4.</p>
+      <a href="https://en.wikipedia.org/wiki/Tim_Henman" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/colin.jpeg" alt="Colin Kaepernick" />
+      <h3>Colin Kaepernick</h3>
+      <p>American football quarterback and activist.</p>
+      <a href="https://en.wikipedia.org/wiki/Colin_Kaepernick" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/lindsey.jpeg" alt="Lindsey Vonn" />
+      <h3>Lindsey Vonn</h3>
+      <p>American ski racer and Olympic gold medalist.</p>
+      <a href="https://en.wikipedia.org/wiki/Lindsey_Vonn" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/athletes_img/serena.jpeg" alt="serenawilliams" />
+      <h3>Serena Williams</h3>
+      <p>Legendary American tennis icon.</p>
+      <a href="https://www.serenawilliams.com/" target="_blank">Official Site</a>
+    </div>
+  </section>
+  <footer><p>© 2025 FamousWorld | Athletes</p></footer>
+</body>
+</html>

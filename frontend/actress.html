@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Actresses - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;900&display=swap" rel="stylesheet"/>
+  <script>
+    function searchActresses() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      let any = false;
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        // You can add more info here for search if necessary
+        if (name.includes(filter)) {
+          card.style.display = "";
+          any = true;
+        } else {
+          card.style.display = "none";
+        }
+      });
+      if (!any) {
+        if (!document.getElementById("noResult")) {
+          const n = document.createElement("div");
+          n.id = "noResult";
+          n.style.textAlign = "center";
+          n.style.color = "#e54e44";
+          n.style.marginTop = "8px";
+          n.style.fontWeight = "700";
+          n.textContent = "No actresses found!";
+          document.querySelector(".profile-grid").appendChild(n);
+        }
+      } else {
+        const nr = document.getElementById("noResult");
+        if (nr) nr.remove();
+      }
+    }
+    // Modal functionality (similar to actors)
+    document.addEventListener('DOMContentLoaded', function() {
+      function showModal(card) {
+        const img = card.querySelector('img');
+        const name = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+        const origin = card.querySelector('.origin-label') ? card.querySelector('.origin-label').textContent : '';
+        const desc = card.querySelector('p') ? card.querySelector('p').textContent : '';
+        const link = card.querySelector('a') ? card.querySelector('a').href : '#';
+        const modal = document.getElementById('actressModal');
+        modal.querySelector('.actress-modal-img').src = img.src;
+        modal.querySelector('.actress-modal-img').alt = img.alt || name;
+        modal.querySelector('.actress-modal-name').textContent = name;
+        modal.querySelector('.actress-modal-origin').textContent = origin;
+        modal.querySelector('.actress-modal-desc').textContent = desc;
+        const modalLink = modal.querySelector('.actress-modal-link');
+        modalLink.href = link;
+        modalLink.setAttribute('tabindex', '0');
+        modalLink.textContent = "Wikipedia";
+        modal.style.display = 'flex';
+        modal.setAttribute("aria-hidden", "false");
+        modal.focus();
+      }
+      function closeModal() {
+        document.getElementById('actressModal').style.display = 'none';
+        document.getElementById('actressModal').setAttribute("aria-hidden", "true");
+      }
+      document.body.addEventListener('click', function(e) {
+        if(e.target.closest('.profile-card img')) {
+          showModal(e.target.closest('.profile-card'));
+        }
+        if(e.target.classList && e.target.classList.contains('actress-modal-bg')) {
+          closeModal();
+        }
+        if(e.target.classList && e.target.classList.contains('close-modal-btn')) {
+          closeModal();
+        }
+      });
+      document.body.addEventListener('keydown', function(e) {
+        if((e.key === 'Enter' || e.key === ' ') &&
+           document.activeElement &&
+           document.activeElement.matches('.profile-card img')) {
+          showModal(document.activeElement.closest('.profile-card'));
+          e.preventDefault();
+        }
+        if(e.key === 'Escape') {
+          if(document.getElementById('actressModal').style.display === 'flex') {
+            closeModal();
+          }
+        }
+      });
+      setTimeout(() => {
+        document.querySelectorAll('.profile-card img').forEach(img => {
+          img.setAttribute('tabindex','0');
+          img.setAttribute('role','button');
+          img.setAttribute('aria-label','Open profile details');
+          img.style.cursor = "pointer";
+        });
+      }, 200);
+    });
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">FamousWorld 🌍</h1>
+  </header>
+
+  <section class="hero actress-hero">
+    <h2>Famous Actresses Around The World</h2>
+    <p>Featuring legendary and modern icons from every country & cinematic universe.</p>
+  </section>
+
+  <section class="search-section">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search actresses..."
+      onkeyup="searchActresses()"
+      aria-label="Search actresses"
+    />
+  </section>
+
+  <section class="profile-grid">
+
+    <!-- INDIA -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/deepika.jpg" alt="Deepika_Padukone" />
+      <h3>Deepika Padukone</h3>
+      <div class="origin-label">India</div>
+      <a href="https://en.wikipedia.org/wiki/Deepika_Padukone" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/alia.jpg" alt="Alia_Bhatt" />
+      <h3>Alia Bhatt</h3>
+      <div class="origin-label">India</div>
+      <a href="https://en.wikipedia.org/wiki/Alia_Bhatt" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/priyanka.jpg" alt="Priyanka_Chopra" />
+      <h3>Priyanka Chopra</h3>
+      <div class="origin-label">India</div>
+      <a href="https://en.wikipedia.org/wiki/Priyanka_Chopra" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/kareena.jpg" alt="Kareena_Kapoor" />
+      <h3>Kareena Kapoor Khan</h3>
+      <div class="origin-label">India</div>
+      <a href="https://en.wikipedia.org/wiki/Kareena_Kapoor" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- NEPAL -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/namratha.jpg" alt="Namrata_Shrestha" />
+      <h3>Namrata Shrestha</h3>
+      <div class="origin-label">Nepal</div>
+      <a href="https://en.wikipedia.org/wiki/Namrata_Shrestha" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/priyankakarki.jpg" alt="Priyanka_Karki" />
+      <h3>Priyanka Karki</h3>
+      <div class="origin-label">Nepal</div>
+      <a href="https://en.wikipedia.org/wiki/Priyanka_Karki" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- PAKISTAN -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/mahira.png" alt="Mahira_Khan" />
+      <h3>Mahira Khan</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Mahira_Khan" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- HOLLYWOOD / USA -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/brie.jpg" alt="Brie_Larson" />
+      <h3>Brie Larson</h3>
+      <div class="origin-label">USA</div>
+      <a href="https://en.wikipedia.org/wiki/Brie_Larson" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/scarlette.jpg" alt="Scarlett_Johansson" />
+      <h3>Scarlett Johansson</h3>
+      <div class="origin-label">USA</div>
+      <a href="https://en.wikipedia.org/wiki/Scarlett_Johansson" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/jenifir.jpg" alt="Jennifer_Lawrence" />
+      <h3>Jennifer Lawrence</h3>
+      <div class="origin-label">USA</div>
+      <a href="https://en.wikipedia.org/wiki/Jennifer_Lawrence" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- SOUTH KOREA -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/song.jpg" alt="Song_Hye-kyo" />
+      <h3>Song Hye-kyo</h3>
+      <div class="origin-label">South Korea</div>
+      <a href="https://en.wikipedia.org/wiki/Song_Hye-kyo" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/jun.jpg" alt="Jun_Ji-hyun" />
+      <h3>Jun Ji-hyun</h3>
+      <div class="origin-label">South Korea</div>
+      <a href="https://en.wikipedia.org/wiki/Jun_Ji-hyun" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- CHINA -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/fan.jpg" alt="Fan_Bingbing" />
+      <h3>Fan Bingbing</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Fan_Bingbing" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/zhyang.jpg" alt="Zhang_Ziyi" />
+      <h3>Zhang Ziyi</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Zhang_Ziyi" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- MARVEL/DC -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/wanda.jpg" alt="Elizabeth_Olsen" />
+      <h3>Elizabeth Olsen (Scarlet Witch)</h3>
+      <div class="origin-label">USA - Marvel</div>
+      <a href="https://en.wikipedia.org/wiki/Elizabeth_Olsen" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/wonder.jpg" alt="Gal_Gadot" />
+      <h3>Gal Gadot (Wonder Woman)</h3>
+      <div class="origin-label">Israel - DC</div>
+      <a href="https://en.wikipedia.org/wiki/Gal_Gadot" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/margot.jpg" alt="Margot_Robbie" />
+      <h3>Margot Robbie (Harley Quinn)</h3>
+      <div class="origin-label">Australia - DC</div>
+      <a href="https://en.wikipedia.org/wiki/Margot_Robbie" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/kimtae.jpeg" alt="Kim Tae-hee (South Korea)" />
+      <h3>Kim Tae-hee (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <a href="https://en.wikipedia.org/wiki/Kim_Tae-hee" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/park.jpeg" alt="Park Bo-young (South Korea)" />
+      <h3>Park Bo-young (South Korea)</h3>
+      <div class="origin-label">South Korea</div>
+      <a href="https://en.wikipedia.org/wiki/Park_Bo-young" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/liu.jpeg" alt="Liu Yifei (China)" />
+      <h3>Liu Yifei (China)</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Liu_Yifei" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/zhao.jpeg" alt="Zhao Lusi (China)" />
+      <h3>Zhao Lusi (China)</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Zhao_Lusi" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/bai.jpeg" alt="Bai Lu (China)" />
+      <h3>Bai Lu (China)</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Bai_Lu" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/dilraba.jpeg" alt="Dilraba Dilmurat (China)" />
+      <h3>Dilraba Dilmurat (China)</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Dilraba_Dilmurat" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/yang.jpeg" alt="Yang Zi (China)" />
+      <h3>Yang Zi (China)</h3>
+      <div class="origin-label">China</div>
+      <a href="https://en.wikipedia.org/wiki/Yang_Zi" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- JAPAN -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/suzu.jpeg" alt="Suzu Hirose (Japan)" />
+      <h3>Suzu Hirose (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <a href="https://en.wikipedia.org/wiki/Suzu_Hirose" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/nana.jpeg" alt="Nana Komatsu (Japan)" />
+      <h3>Nana Komatsu (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <a href="https://en.wikipedia.org/wiki/Nana_Komatsu" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/nozomi.jpeg" alt="Nozomi Sasaki (Japan)" />
+      <h3>Nozomi Sasaki (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <a href="https://en.wikipedia.org/wiki/Nozomi_Sasaki" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/erika.jpeg" alt="Erika Sawajiri (Japan)" />
+      <h3>Erika Sawajiri (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <a href="https://en.wikipedia.org/wiki/Erika_Sawajiri" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/masami.jpeg" alt="Masami Nagasawa (Japan)" />
+      <h3>Masami Nagasawa (Japan)</h3>
+      <div class="origin-label">Japan</div>
+      <a href="https://en.wikipedia.org/wiki/Masami_Nagasawa" target="_blank">Wikipedia</a>
+    </div>
+
+    <!-- PAKISTAN (extra) -->
+    <div class="profile-card">
+      <img src="famous-people/actress_img/sajal.jpg" alt="Sajal_Aly" />
+      <h3>Sajal Aly</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Sajal_Aly" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/hania.jpeg" alt="Hania Aamir (Pakistan)" />
+      <h3>Hania Aamir (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Hania_Aamir" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/sanam.jpeg" alt="Sanam Saeed (Pakistan)" />
+      <h3>Sanam Saeed (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Sanam_Saeed" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/ayeza.jpeg" alt="Ayeza Khan (Pakistan)" />
+      <h3>Ayeza Khan (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Ayeza_Khan" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/sarah.jpeg" alt="Sarah Khan (Pakistan)" />
+      <h3>Sarah Khan (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Sarah_Khan" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/mawra.jpeg" alt="Mawra Hocane (Pakistan)" />
+      <h3>Mawra Hocane (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Mawra_Hocane" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/iqra.jpeg" alt="Iqra Aziz (Pakistan)" />
+      <h3>Iqra Aziz (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Iqra_Aziz" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/sana.jpeg" alt="Sana Javed (Pakistan)" />
+      <h3>Sana Javed (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Sana_Javed" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/saba.jpeg" alt="Saba Qamar (Pakistan)" />
+      <h3>Saba Qamar (Pakistan)</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Saba_Qamar" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+      <img src="famous-people/actress_img/durefishan.jpeg" alt="Durefishan Saleem" />
+      <h3>Durefishan Saleem</h3>
+      <div class="origin-label">Pakistan</div>
+      <a href="https://en.wikipedia.org/wiki/Durefishan_Saleem" target="_blank">Wikipedia</a>
+    </div>
+  </section>
+
+  <!-- Actress Modal Popover -->
+  <div id="actressModal" class="actress-modal-bg" tabindex="-1" aria-hidden="true" style="display:none;">
+    <div class="actor-modal-box" role="dialog" aria-modal="true" aria-label="Actress details">
+      <button class="close-modal-btn" aria-label="Close">&times;</button>
+      <img class="actress-modal-img" src="" alt="" />
+      <h3 class="actress-modal-name"></h3>
+      <div class="actress-modal-origin"></div>
+      <div class="actress-modal-desc"></div>
+      <a class="actress-modal-link" href="#" target="_blank" rel="noopener">View Wikipedia</a>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2025 FamousWorld | Global Actresses</p>
+  </footer>
+</body>
+</html>

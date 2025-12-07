@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<title>Musicians - FamousWorld</title>
+<link rel="stylesheet" href="style.css" />
+ <script>
+ function searchMusicians() {
+const input = document.getElementById("searchInput");
+ const filter = input.value.toLowerCase();
+const cards = document.querySelectorAll(".profile-card");
+ cards.forEach(card => {
+ const name = card.querySelector("h3").textContent.toLowerCase();
+ card.style.display = name.includes(filter) ? "" : "none";
+ });
+}
+ </script>
+</head>
+<body>
+ <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+ <section class="hero musician-hero">
+ <h2>Top Music Icons</h2>
+ <p>Search and connect to your favorite music legends.</p>
+ </section>
+ <section class="search-section">
+ <input type="text" placeholder="Search musicians..." id="searchInput" onkeyup="searchMusicians()" />
+ </section>
+
+ <section class="profile-grid">
+
+<div class="profile-card">
+    <img src="famous-people/musician_img/tseries.png" alt="T-Series" />
+    <h3>T-Series</h3>
+    <p>India's largest music label and YouTube channel globally.</p>
+    <a href="https://www.youtube.com/channel/UCq-Fj5jknLsUr4CoV7ZJnD6w" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/zee.png" alt="Zee Music Company" />
+    <h3>Zee Music Company</h3>
+    <p>Major Bollywood and regional Indian music label.</p>
+    <a href="https://www.youtube.com/user/zeemusiccompany" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/tips.jpeg" alt="Tips Official" />
+    <h3>Tips Official</h3>
+    <p>Popular Indian music label with Bollywood and regional hits.</p>
+    <a href="https://www.youtube.com/user/tipsofficial" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/sony.jpeg" alt="Sony Music India" />
+    <h3>Sony Music India</h3>
+    <p>Indian and international music releases.</p>
+    <a href="https://www.youtube.com/user/SonyMusicIndia" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/sare.jpeg" alt="Saregama Music" />
+    <h3>Saregama Music</h3>
+    <p>One of India's oldest music labels with classic and new songs.</p>
+    <a href="https://www.youtube.com/user/SaregamaMusic" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/ishtar.png" alt="Ishtar Music" />
+    <h3>Ishtar Music</h3>
+    <p>South Indian music and regional music content.</p>
+    <a href="https://www.youtube.com/user/IshtarMusic" target="_blank">YouTube</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/musician_img/speed.png" alt="Speed Records" />
+    <h3>Speed Records</h3>
+    <p>Popular Punjabi music channel featuring regional songs.</p>
+    <a href="https://www.youtube.com/user/SpeedRecords" target="_blank">YouTube</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/musician_img/marshello.jpeg" alt="Marshmello" />
+    <h3>Marshmello</h3>
+    <p>Electronic music producer and DJ with popular music videos.</p>
+    <a href="https://www.youtube.com/user/marshmellomusic" target="_blank">YouTube</a>
+  </div>
+  
+ <div class="profile-card">
+ <img src="famous-people/musician_img/ed.jpg" alt="Ed Sheeran" />
+<h3>Ed Sheeran</h3>
+ <p>Worldwide star known for his heartfelt lyrics.</p>
+<a href="https://www.youtube.com/user/EdSheeran" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/bts.jpg" alt="BTS" />
+ <h3>BTS</h3>
+ <p>Global Korean pop sensation group.</p>
+ <a href="https://www.youtube.com/user/BANGTANTV" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/drake.jpeg" alt="Drake" />
+ <h3>Drake</h3>
+ <p>Canadian rapper and global chart-topper.</p>
+ <a href="https://www.youtube.com/user/DrakeVevo" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/theweeknd.jpeg" alt="The Weeknd" />
+<h3>The Weeknd</h3>
+ <p>Canadian R&B superstar known for hits like "Blinding Lights".</p>
+ <a href="https://www.youtube.com/user/TheWeekndVEVO" target="_blank">YouTube</a>
+ </div>
+ 
+ <div class="profile-card">
+    <img src="famous-people/musician_img/ariana.jpg" alt="Ariana Grande" />
+    <h3>Ariana Grande</h3>
+   <p>Pop icon and vocal powerhouse.</p>
+    <a href="https://www.youtube.com/user/ArianaGrandeVevo" target="_blank">YouTube</a>
+   </div>
+   
+    <div class="profile-card">
+   <img src="famous-people/musician_img/taylor.jpg" alt="Taylor Swift" />
+    <h3>Taylor Swift</h3>
+    <p>Songwriter and one of the best-selling music artists ever.</p>
+    <a href="https://www.youtube.com/user/taylorswift" target="_blank">YouTube</a>
+   </div>
+ <div class="profile-card">
+ <img src="famous-people/musician_img/justin.jpeg" alt="Justin Bieber" />
+ <h3>Justin Bieber</h3>
+<p>Pop icon and global sensation since his YouTube debut.</p>
+ <a href="https://www.youtube.com/user/JustinBieberVEVO" target="_blank">YouTube</a>
+</div>
+<div class="profile-card">
+<img src="famous-people/musician_img/billie.jpeg" alt="Billie Eilish" />
+ <h3>Billie Eilish</h3>
+ <p>Grammy-winning pop sensation and youngest streaming record holder.</p>
+ <a href="https://www.youtube.com/user/BillieEilishVEVO" target="_blank">YouTube</a>
+ </div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/bad.jpeg" alt="Bad Bunny" />
+ <h3>Bad Bunny</h3>
+ <p>Reggaeton superstar and Latin music phenomenon.</p>
+ <a href="https://www.youtube.com/c/BadBunny" target="_blank">YouTube</a>
+ </div>
+ 
+ <div class="profile-card">
+<img src="famous-people/musician_img/eminem.jpeg" alt="Eminem" />
+ <h3>Eminem</h3>
+ <p>Legendary rapper and one of the best-selling artists ever.</p>
+ <a href="https://www.youtube.com/user/EminemVEVO" target="_blank">YouTube</a>
+ </div>
+ 
+<div class="profile-card">
+ <img src="famous-people/musician_img/bruno.jpeg" alt="Bruno Mars" />
+ <h3>Bruno Mars</h3>
+ <p>Multi-genre hitmaker and electrifying performer.</p>
+<a href="https://www.youtube.com/user/BrunoMarsVideo" target="_blank">YouTube</a>
+</div>
+ 
+<div class="profile-card">
+<img src="famous-people/musician_img/lady.jpeg" alt="Lady Gaga" />
+<h3>Lady Gaga</h3>
+ <p>Pop icon known for theatrical performances and chart-toppers.</p>
+<a href="https://www.youtube.com/user/ladygaga" target="_blank">YouTube</a>
+ </div>
+
+<div class="profile-card">
+ <img src="famous-people/musician_img/rihana.jpeg" alt="Rihanna" />
+ <h3>Rihanna</h3>
+<p>Global superstar, singer, and fashion entrepreneur.</p>
+ <a href="https://www.youtube.com/user/rihanna" target="_blank">YouTube</a>
+</div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/dua.jpeg" alt="Dua Lipa" />
+<h3>Dua Lipa</h3>
+<p>British pop star known for dance anthems and global hits.</p>
+ <a href="https://www.youtube.com/channel/UCzQUP1qoWDoEbmsQxvdjxgQ" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/arijit.jpeg" alt="Arijit Singh" />
+<h3>Arijit Singh</h3>
+ <p>India's most-followed playback singer and Bollywood legend.</p>
+ <a href="https://www.youtube.com/c/arijitsinghVEVO" target="_blank">YouTube</a>
+ </div>
+<div class="profile-card">
+ <img src="famous-people/musician_img/karol.jpeg" alt="Karol G" />
+ <h3>Karol G</h3>
+<p>Colombian reggaeton and Latin pop superstar.</p>
+ <a href="https://www.youtube.com/user/KarolGMusicVEVO" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/olivia.jpeg" alt="Olivia Rodrigo" />
+ <h3>Olivia Rodrigo</h3>
+ <p>Gen Z pop sensation with chart-topping hits.</p>
+ <a href="https://www.youtube.com/c/OliviaRodrigo" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/michael.jpeg" alt="Michael Jackson" />
+ <h3>Michael Jackson</h3>
+ <p>King of Pop and legendary performer.</p>
+ <a href="https://www.youtube.com/c/MichaelJacksonVEVO" target="_blank">YouTube</a>
+ </div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/adele.jpeg" alt="Adele" />
+ <h3>Adele</h3>
+<p>British powerhouse vocalist and Grammy winner.</p>
+ <a href="https://www.youtube.com/c/AdeleVEVO" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/beyonce.jpeg" alt="Beyoncé" />
+<h3>Beyoncé</h3>
+<p>Global icon and Queen of R&B/pop.</p>
+<a href="https://www.youtube.com/user/beyonce" target="_blank">YouTube</a>
+ </div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/shakira.jpeg" alt="Shakira" />
+<h3>Shakira</h3>
+ <p>Colombian pop and Latin music legend.</p>
+<a href="https://www.youtube.com/user/shakiraVEVO" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/prince.jpeg" alt="Prince" />
+ <h3>Prince</h3>
+ <p>Iconic multi-instrumentalist and innovator in pop and funk.</p>
+<a href="https://www.youtube.com/c/Prince" target="_blank">YouTube</a>
+</div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/freeddle.jpeg" alt="Queen" />
+ <h3>Queen</h3>
+ <p>Legendary British rock band known for anthems and Freddie Mercury.</p>
+<a href="https://www.youtube.com/user/queen" target="_blank">YouTube</a>
+</div>
+ 
+<div class="profile-card">
+<img src="famous-people/musician_img/justintim.jpeg" alt="Justin Timberlake" />
+ <h3>Justin Timberlake</h3>
+ <p>Pop and R&B star known for his solo career and NSYNC.</p>
+<a href="https://www.youtube.com/user/JustinTimberlake" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/nicki.jpeg" alt="Nicki Minaj" />
+ <h3>Nicki Minaj</h3>
+ <p>Influential female rapper with dynamic style and hits.</p>
+<a href="https://www.youtube.com/user/NickiMinaj" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+ <img src="famous-people/musician_img/lil.jpeg" alt="Lil Nas X" />
+ <h3>Lil Nas X</h3>
+ <p>Genre-blending rising star, famous for "Old Town Road".</p>
+<a href="https://www.youtube.com/c/LilNasX" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+ <img src="famous-people/musician_img/mariah.jpeg" alt="Mariah Carey" />
+ <h3>Mariah Carey</h3>
+ <p>Pop diva known for vocal range and numerous chart-toppers.</p>
+<a href="https://www.youtube.com/user/MariahCareyVEVO" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/atif.jpeg" alt="Atif Aslam" />
+<h3>Atif Aslam</h3>
+<p>Popular Pakistani singer known for soulful vocals.</p>
+<a href="https://www.youtube.com/c/AtifAslamOfficial" target="_blank">YouTube</a>
+</div>
+<div class="profile-card">
+ <img src="famous-people/musician_img/nusrat.jpeg" alt="Nusrat Fateh Ali Khan" />
+ <h3>Nusrat Fateh Ali Khan</h3>
+ <p>Legendary Qawwali singer with worldwide acclaim.</p>
+ <a href="https://www.youtube.com/c/NusratFatehAliKhanVEVO" target="_blank">YouTube</a>
+</div>
+
+ <div class="profile-card">
+<img src="famous-people/musician_img/rahat.jpeg" alt="Rahat Fateh Ali Khan" />
+ <h3>Rahat Fateh Ali Khan</h3>
+ <p>Renowned Qawwali and playback singer, nephew of Nusrat.</p>
+ <a href="https://www.youtube.com/c/RahatFatehAliKhan" target="_blank">YouTube</a>
+</div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/ali.jpeg" alt="Ali Zafar" />
+<h3>Ali Zafar</h3>
+ <p>Pakistani singer-songwriter and actor known for pop and rock.</p>
+ <a href="https://www.youtube.com/c/AliZafarOfficial" target="_blank">YouTube</a>
+ </div>
+
+<div class="profile-card">
+ <img src="famous-people/musician_img/talha.jpeg" alt="Talha Anjum" />
+ <h3>Talha Anjum</h3>
+<p>Pakistani rapper and vocalist, half of the duo Young Stunners.</p>
+<a href="https://www.youtube.com/c/YoungStunners" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/shreya.jpeg" alt="Shreya Ghoshal" />
+ <h3>Shreya Ghoshal</h3>
+ <p>Leading Indian playback singer with numerous awards.</p>
+ <a href="https://www.youtube.com/c/ShreyaGhoshal" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/sonu.jpeg" alt="Sonu Nigam" />
+ <h3>Sonu Nigam</h3>
+<p>Renowned Indian playback singer known for versatile voice.</p>
+ <a href="https://www.youtube.com/c/SonuNigam" target="_blank">YouTube</a>
+</div>
+ 
+<div class="profile-card">
+ <img src="famous-people/musician_img/udit.jpeg" alt="Udit Narayan" />
+<h3>Udit Narayan</h3>
+ <p>Veteran Indian singer famous for Bollywood playback.</p>
+<a href="https://www.youtube.com/c/UditNarayan" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/neha.jpeg" alt="Neha Kakkar" />
+ <h3>Neha Kakkar</h3>
+ <p>Popular contemporary Indian playback singer.</p>
+ <a href="https://www.youtube.com/c/NehaKakkarMusic" target="_blank">YouTube</a>
+</div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/ar.jpeg" alt="A. R. Rahman" />
+ <h3>A. R. Rahman</h3>
+ <p>Oscar-winning Indian composer and playback singer.</p>
+ <a href="https://www.youtube.com/c/ARRahmanVEVO" target="_blank">YouTube</a>
+ </div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/arman.jpeg" alt="Armaan Malik" />
+ <h3>Armaan Malik</h3>
+ <p>Indian singer and songwriter known for Bollywood hits.</p>
+<a href="https://www.youtube.com/c/ArmaanMalik" target="_blank">YouTube</a>
+</div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/celine.jpeg" alt="Celine Dion" />
+ <h3>Celine Dion</h3>
+ <p>Powerful vocalist with a career spanning decades worldwide.</p>
+ <a href="https://www.youtube.com/c/CelineDionVEVO" target="_blank">YouTube</a>
+</div>
+
+ <div class="profile-card">
+ <img src="famous-people/musician_img/selena.jpeg" alt="Selena Gomez" />
+<h3>Selena Gomez</h3>
+ <p>Pop singer and actress with a strong fanbase.</p>
+<a href="https://www.youtube.com/c/SelenaGomez" target="_blank">YouTube</a>
+</div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/blackpink.jpeg" alt="BLACKPINK" />
+ <h3>BLACKPINK</h3>
+<p>Leading South Korean girl group with massive global fame.</p>
+ <a href="https://www.youtube.com/c/BLACKPINKOFFICIAL" target="_blank">YouTube</a>
+ </div>
+
+<div class="profile-card">
+ <img src="famous-people/musician_img/tony.jpg" alt="Tony Kakkar" />
+<h3>Tony Kakkar</h3>
+ <p>Indian singer and composer known for catchy Bollywood and pop songs.</p>
+<a href="https://www.youtube.com/c/TonyKakkarMusic" target="_blank">YouTube</a>
+ </div>
+ 
+ <div class="profile-card">
+ <img src="famous-people/musician_img/jubin.jpeg" alt="Jubin Nautiyal" />
+<h3>Jubin Nautiyal</h3>
+<p>Popular Indian playback singer and performer.</p>
+<a href="https://www.youtube.com/c/JubinNautiyal" target="_blank">YouTube</a>
+ </div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/darshan.jpeg" alt="Darshan Raval" />
+<h3>Darshan Raval</h3>
+<p>Indian singer and composer known for romantic songs.</p>
+<a href="https://www.youtube.com/c/DarshanRaval" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/dhuvani.jpeg" alt="Dhvani Bhanushali" />
+<h3>Dhvani Bhanushali</h3>
+<p>Rising Indian playback singer with popular singles.</p>
+<a href="https://www.youtube.com/c/DhvaniBhanushali" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/bpraak.jpeg" alt="B Praak" />
+<h3>B Praak</h3>
+<p>Indian singer and music composer, famous in Punjabi and Bollywood music.</p>
+ <a href="https://www.youtube.com/c/BPraak" target="_blank">YouTube</a>
+ </div>
+ 
+<div class="profile-card">
+<img src="famous-people/musician_img/guru.jpeg" alt="Guru Randhawa" />
+<h3>Guru Randhawa</h3>
+<p>Popular Indian singer known for Punjabi and Bollywood hits.</p>
+ <a href="https://www.youtube.com/c/GuruRandhawa" target="_blank">YouTube</a>
+</div>
+
+<div class="profile-card">
+<img src="famous-people/musician_img/honey.jpeg" alt="Honey Singh" />
+<h3>Honey Singh</h3>
+ <p>Indian rapper, music producer, and Bollywood singer famous for party anthems.</p>
+<a href="https://www.youtube.com/c/YoYoHoneySingh" target="_blank">YouTube</a>
+</div>
+</section>
+<footer><p>© 2025 FamousWorld | Musicians</p></footer>
+</body>
+</html>

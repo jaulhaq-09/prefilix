@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Global AI Directory - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchAIs() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const developer = card.querySelector("p.developer").textContent.toLowerCase();
+        const category = card.querySelector("p.category").textContent.toLowerCase();
+        if (name.includes(filter) || developer.includes(filter) || category.includes(filter)) {
+          card.style.display = "";
+        } else {
+          card.style.display = "none";
+        }
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+  <section class="hero musician-hero">
+    <h2>Global AI Directory</h2>
+    <p>Explore the world's leading AI services, models, and platforms.</p>
+  </section>
+  <section class="search-section">
+    <input type="text" placeholder="Search AI tools..." id="searchInput" onkeyup="searchAIs()" />
+  </section>
+  <section class="profile-grid">
+    <!-- AI Directory Cards -->
+    <div class="profile-card">
+      <h3>ChatGPT</h3>
+      <img src ="famous-people/ai_image/chatgpt.png" alt="ChatGPT" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: LLM / Chat</p>
+      <a href="https://chat.openai.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>DALL·E</h3>
+      <img src ="famous-people/ai_image/dall.jpeg" alt="DALL·E" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: Image</p>
+      <a href="https://openai.com/dall-e-3" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>GPT-5.1 / GPT-5 series</h3>
+      <img src ="famous-people/ai_image/gpt5.jpeg" alt="GPT-5-1" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: LLM</p>
+      <a href="https://openai.com/index/gpt-5-1/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Gemini</h3>
+      <img src ="famous-people/ai_image/gemini.jpeg" alt="Gemini" />
+      <p class="developer">Developer: Google / DeepMind</p>
+      <p class="category">Category: LLM / Chat</p>
+      <a href="https://gemini.google.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Bard (legacy)</h3>
+      <img src ="famous-people/ai_image/bard.png" alt="Bard" />
+      <p class="developer">Developer: Google</p>
+      <p class="category">Category: LLM / Chat</p>
+      <a href="https://bard.google.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Claude</h3>
+      <img src ="famous-people/ai_image/claude.png" alt="Claude" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: LLM / Chat</p>
+      <a href="https://www.anthropic.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>LLaMA</h3>
+      <img src ="famous-people/ai_image/llama.jpeg" alt="LLaMA" />
+      <p class="developer">Developer: Meta</p>
+      <p class="category">Category: Open-source LLM</p>
+      <a href="https://ai.meta.com/llama/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Grok</h3>
+      <img src ="famous-people/ai_image/grok.png" alt="Grok" />
+      <p class="developer">Developer: xAI</p>
+      <p class="category">Category: LLM / Chat</p>
+      <a href="https://www.x.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Perplexity</h3>
+      <img src ="famous-people/ai_image/perplexity.jpeg" alt="Perplexity" />
+      <p class="developer">Developer: Perplexity</p>
+      <p class="category">Category: AI Search / Chat</p>
+      <a href="https://www.perplexity.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Poe</h3>
+      <img src ="famous-people/ai_image/poe.png" alt="Poe" />
+      <p class="developer">Developer: Quora</p>
+      <p class="category">Category: Chat Platform</p>
+      <a href="https://poe.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Character.AI</h3>
+      <img src ="famous-people/ai_image/character.png" alt="Character" />
+      <p class="developer">Developer: Character.AI</p>
+      <p class="category">Category: Chat / Roleplay</p>
+      <a href="https://beta.character.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Midjourney</h3>
+      <img src ="famous-people/ai_image/mid.jpeg" alt="Midjourney" />
+      <p class="developer">Developer: Midjourney, Inc.</p>
+      <p class="category">Category: Image</p>
+      <a href="https://www.midjourney.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Stable Diffusion</h3>
+      <img src ="famous-people/ai_image/stable.jpeg" alt="Stable Diffusion" />
+      <p class="developer">Developer: Stability AI</p>
+      <p class="category">Category: Image / Open-source</p>
+      <a href="https://stability.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>DreamStudio</h3>
+      <img src ="famous-people/ai_image/dreamstudio.jpeg" alt="DreamStudio" />
+      <p class="developer">Developer: Stability AI</p>
+      <p class="category">Category: Image</p>
+      <a href="https://dreamstudio.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Adobe Firefly</h3>
+      <img src ="famous-people/ai_image/adobefirely.jpeg" alt="Adobe Firefly" />
+      <p class="developer">Developer: Adobe</p>
+      <p class="category">Category: Image / Design</p>
+      <a href="https://www.adobe.com/sensei/generative-ai/firefly.html" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Leonardo.ai</h3>
+      <img src ="famous-people/ai_image/leonardo.jpeg" alt="Leonardo" />
+      <p class="developer">Developer: Leonardo Labs</p>
+      <p class="category">Category: Image</p>
+      <a href="https://leonardo.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Ideogram</h3>
+      <img src ="famous-people/ai_image/ideogram.png" alt="Ideogram" />
+      <p class="developer">Developer: Ideogram</p>
+      <p class="category">Category: Image / Design</p>
+      <a href="https://www.ideogram.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Runway</h3>
+      <img src ="famous-people/ai_image/runway.png" alt="Runway" />
+      <p class="developer">Developer: Runway</p>
+      <p class="category">Category: Video / Creative</p>
+      <a href="https://www.runwayml.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Synthesia</h3>
+      <img src ="famous-people/ai_image/synthesia.png" alt="Synthesia" />
+      <p class="developer">Developer: Synthesia</p>
+      <p class="category">Category: Video / Avatars</p>
+      <a href="https://www.synthesia.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Descript</h3>
+      <img src ="famous-people/ai_image/descript.png" alt="Descript" />
+      <p class="developer">Developer: Descript</p>
+      <p class="category">Category: Audio / Video Editing</p>
+      <a href="https://www.descript.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>ElevenLabs</h3>
+      <img src ="famous-people/ai_image/elevan.jpeg" alt="ElevenLabs" />
+      <p class="developer">Developer: ElevenLabs</p>
+      <p class="category">Category: TTS / Voice</p>
+      <a href="https://beta.elevenlabs.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Murf</h3>
+      <img src ="famous-people/ai_image/murf.png" alt="Murf" />
+      <p class="developer">Developer: Murf.ai</p>
+      <p class="category">Category: TTS / Voice</p>
+      <a href="https://murf.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Respeecher</h3>
+      <img src ="famous-people/ai_image/respeecher.png" alt="Respeecher" />
+      <p class="developer">Developer: Respeecher</p>
+      <p class="category">Category: Voice / Cloning</p>
+      <a href="https://www.respeecher.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>GitHub Copilot</h3>
+      <img src ="famous-people/ai_image/github.jpeg" alt="GitHub copilot" />
+      <p class="developer">Developer: GitHub / Microsoft</p>
+      <p class="category">Category: Code Assistant</p>
+      <a href="https://github.com/features/copilot" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Microsoft Copilot</h3>
+      <img src ="famous-people/ai_image/copilot.jpeg" alt="Microsoft Copilot" />
+      <p class="developer">Developer: Microsoft</p>
+      <p class="category">Category: Productivity / Code</p>
+      <a href="https://copilot.microsoft.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Replit Ghostwriter</h3>
+      <img src ="famous-people/ai_image/replit.jpeg" alt="Replit Ghostwriter" />
+      <p class="developer">Developer: Replit</p>
+      <p class="category">Category: Code Assistant</p>
+      <a href="https://replit.com/site/ghostwriter" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Tabnine</h3>
+      <img src ="famous-people/ai_image/tabnine.png" alt="Tabnine" />
+      <p class="developer">Developer: Tabnine</p>
+      <p class="category">Category: Code Assistant</p>
+      <a href="https://www.tabnine.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Hugging Face</h3>
+      <img src ="famous-people/ai_image/hugging.png" alt="Hugging Face" />
+      <p class="developer">Developer: Hugging Face</p>
+      <p class="category">Category: Model Hub / Open-source</p>
+      <a href="https://huggingface.co/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Cohere</h3>
+      <img src ="famous-people/ai_image/cohera.jpeg" alt="Cohere" />
+      <p class="developer">Developer: Cohere</p>
+      <p class="category">Category: API / LLM</p>
+      <a href="https://cohere.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Amazon Bedrock</h3>
+      <img src ="famous-people/ai_image/amazon.jpeg" alt="Amazon Bedrock" />
+      <p class="developer">Developer: AWS</p>
+      <p class="category">Category: Enterprise / API</p>
+      <a href="https://aws.amazon.com/bedrock/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Google Vertex AI</h3>
+      <img src ="famous-people/ai_image/google.jpeg" alt="Google Vertex AI" />
+      <p class="developer">Developer: Google Cloud</p>
+      <p class="category">Category: Enterprise / API</p>
+      <a href="https://cloud.google.com/vertex-ai" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Azure Cognitive Services</h3>
+      <img src ="famous-people/ai_image/azure.png" alt="Azure Cognitive Services" />
+      <p class="developer">Developer: Microsoft Azure</p>
+      <p class="category">Category: Enterprise / API</p>
+      <a href="https://azure.microsoft.com/en-us/services/cognitive-services/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Jasper</h3>
+      <img src ="famous-people/ai_image/jasper.jpeg" alt="Jasper" />
+      <p class="developer">Developer: Jasper</p>
+      <p class="category">Category: Writing / Marketing</p>
+      <a href="https://www.jasper.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Writesonic</h3>
+      <img src ="famous-people/ai_image/write.png" alt="Writesonic" />
+      <p class="developer">Developer: Writesonic</p>
+      <p class="category">Category: Writing / Marketing</p>
+      <a href="https://www.writesonic.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Copy.ai</h3>
+      <img src ="famous-people/ai_image/copy.jpeg" alt="Copy" />
+      <p class="developer">Developer: Copy.ai</p>
+      <p class="category">Category: Writing / Marketing</p>
+      <a href="https://www.copy.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Grammarly</h3>
+      <img src ="famous-people/ai_image/grammer.png" alt="Grammarly" />
+      <p class="developer">Developer: Grammarly</p>
+      <p class="category">Category: Writing / Editing</p>
+      <a href="https://www.grammarly.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Canva AI</h3>
+      <img src ="famous-people/ai_image/canva.jpeg" alt="Canva" />
+      <p class="developer">Developer: Canva</p>
+      <p class="category">Category: Design / Productivity</p>
+      <a href="https://www.canva.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Notion AI</h3>
+      <img src ="famous-people/ai_image/notion.png" alt="Notion" />
+      <p class="developer">Developer: Notion</p>
+      <p class="category">Category: Productivity</p>
+      <a href="https://www.notion.so/product/ai" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Semantic Scholar</h3>
+      <img src ="famous-people/ai_image/semantic.jpeg" alt="Semantic Scholar" />
+      <p class="developer">Developer: Allen Institute / Semantic Scholar</p>
+      <p class="category">Category: Research</p>
+      <a href="https://www.semanticscholar.org/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Scite.ai</h3>
+      <img src ="famous-people/ai_image/scite.png" alt="Scite" />
+      <p class="developer">Developer: Scite</p>
+      <p class="category">Category: Research / Citation</p>
+      <a href="https://www.scite.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>DeepMind</h3>
+      <img src ="famous-people/ai_image/deepmind.jpeg" alt="DeepMind" />
+      <p class="developer">Developer: DeepMind (Alphabet)</p>
+      <p class="category">Category: Research / Models</p>
+      <a href="https://www.deepmind.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Mistral AI</h3>
+      <img src ="famous-people/ai_image/mistral.jpeg" alt="Mistral" />
+      <p class="developer">Developer: Mistral AI</p>
+      <p class="category">Category: LLM / Models</p>
+      <a href="https://www.mistral.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Perplexity</h3>
+      <img src ="famous-people/ai_image/perplexity.jpeg" alt="Perplexity" />
+      <p class="developer">Developer: Perplexity</p>
+      <p class="category">Category: Search / Chat</p>
+      <a href="https://www.perplexity.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>QuillBot</h3>
+      <img src ="famous-people/ai_image/quill.jpeg" alt="QuillBot" />
+      <p class="developer">Developer: QuillBot</p>
+      <p class="category">Category: Writing / Paraphrase</p>
+      <a href="https://www.quillbot.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>DeepL</h3>
+      <img src ="famous-people/ai_image/deepl.png" alt="DeepL" />
+      <p class="developer">Developer: DeepL GmbH</p>
+      <p class="category">Category: Translation</p>
+      <a href="https://www.deepl.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Kaiber</h3>
+      <img src ="famous-people/ai_image/kaiber.jpeg" alt="Kaiber" />
+      <p class="developer">Developer: Kaiber</p>
+      <p class="category">Category: AI Video</p>
+      <a href="https://www.kaiber.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Synthesys</h3>
+      <img src ="famous-people/ai_image/synthesis.jpeg" alt="synthesys" />
+      <p class="developer">Developer: Synthesys</p>
+      <p class="category">Category: Voice / Video</p>
+      <a href="https://www.synthesys.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Speechmatics</h3>
+      <img src ="famous-people/ai_image/speechmat.png" alt="Speechmatics" />
+      <p class="developer">Developer: Speechmatics</p>
+      <p class="category">Category: Speech Recognition</p>
+      <a href="https://www.speechmatics.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Zappi</h3>
+      <img src ="famous-people/ai_image/zapier.png" alt="Zappi" />
+      <p class="developer">Developer: Zappi</p>
+      <p class="category">Category: Market Research AI</p>
+      <a href="https://www.zappi.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Sora (OpenAI stories)</h3>
+      <img src ="famous-people/ai_image/sora.png" alt="Sora" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: Creative / Stories</p>
+      <a href="https://openai.com/sora" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Baidu Ernie / Wenxin</h3>
+      <img src ="famous-people/ai_image/ernie.jpeg" alt="Baidu" />
+      <p class="developer">Developer: Baidu</p>
+      <p class="category">Category: LLM (China)</p>
+      <a href="https://www.baidu.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Alibaba Qwen</h3>
+      <img src ="famous-people/ai_image/alibaba.jpeg" alt="Alibaba" />
+      <p class="developer">Developer: Alibaba</p>
+      <p class="category">Category: LLM (China)</p>
+      <a href="https://www.alibabacloud.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>ByteDance Doubao / Toutiao AI</h3>
+      <img src ="famous-people/ai_image/byte.jpeg" alt="ByteDance" />
+      <p class="developer">Developer: ByteDance</p>
+      <p class="category">Category: LLM (China)</p>
+      <a href="https://www.bytedance.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Tencent Hunyuan / Mixed models</h3>
+      <img src ="famous-people/ai_image/tencent.png" alt="Tencent Hunyuan" />
+      <p class="developer">Developer: Tencent</p>
+      <p class="category">Category: LLM (China)</p>
+      <a href="https://www.tencent.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>YandexGPT</h3>
+      <img src ="famous-people/ai_image/yandex.jpeg" alt="YandexGPT" />
+      <p class="developer">Developer: Yandex</p>
+      <p class="category">Category: LLM (Russia)</p>
+      <a href="https://yandex.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Sber AI</h3>
+      <img src ="famous-people/ai_image/sber.jpeg" alt="Sber" />
+      <p class="developer">Developer: Sberbank / SberDevices</p>
+      <p class="category">Category: LLM (Russia)</p>
+      <a href="https://sber.ru/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Huawei ModelArts / Pangu</h3>
+      <img src ="famous-people/ai_image/pangu.jpeg" alt="Huawei" />
+      <p class="developer">Developer: Huawei</p>
+      <p class="category">Category: Enterprise / China</p>
+      <a href="https://www.huaweicloud.com/intl/en-us/product/modelarts.html" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>TII (Bahrain) - Falcon models</h3>
+      <img src ="famous-people/ai_image/falcon.jpeg" alt="TII" />
+      <p class="developer">Developer: Technology Innovation Institute / TII</p>
+      <p class="category">Category: LLM (Middle East)</p>
+      <a href="https://www.initiative.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Aleph Alpha</h3>
+      <img src ="famous-people/ai_image/alpha.jpeg" alt="Aleph Alpha" />
+      <p class="developer">Developer: Aleph Alpha</p>
+      <p class="category">Category: LLM (EU)</p>
+      <a href="https://aleph-alpha.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Cerebras</h3>
+      <img src ="famous-people/ai_image/cerebas.png" alt="Cerebras" />
+      <p class="developer">Developer: Cerebras Systems</p>
+      <p class="category">Category: Hardware / Models</p>
+      <a href="https://www.cerebras.net/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Anthropic Claude (regional)</h3>
+      <img src ="famous-people/ai_image/anthropic.jpeg" alt="Anthropic claude" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: LLM</p>
+      <a href="https://www.anthropic.com/claude" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Horizon (NVIDIA NeMo / Riva)</h3>
+      <img src ="famous-people/ai_image/nemo.jpeg" alt="Horizon" />
+      <p class="developer">Developer: NVIDIA</p>
+      <p class="category">Category: AI SDK / Models</p>
+      <a href="https://developer.nvidia.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>NVIDIA GauGAN / Picasso</h3>
+      <img src ="famous-people/ai_image/picasso.jpeg" alt="Picasso" />
+      <p class="developer">Developer: NVIDIA</p>
+      <p class="category">Category: Image / Tools</p>
+      <a href="https://www.nvidia.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>IBM Watson</h3>
+      <img src ="famous-people/ai_image/ibm.jpeg" alt="IBM Watson" />
+      <p class="developer">Developer: IBM</p>
+      <p class="category">Category: Enterprise AI</p>
+      <a href="https://www.ibm.com/watson" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Oracle Cloud AI</h3>
+      <img src ="famous-people/ai_image/oracle.jpeg" alt="Oracle cloud" />
+      <p class="developer">Developer: Oracle</p>
+      <p class="category">Category: Enterprise AI</p>
+      <a href="https://www.oracle.com/cloud/ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>SAP AI Core</h3>
+      <img src ="famous-people/ai_image/sap.jpeg" alt="SAP" />
+      <p class="developer">Developer: SAP</p>
+      <p class="category">Category: Enterprise AI</p>
+      <a href="https://www.sap.com/products/ai-core.html" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Anthropic Helion (example)</h3>
+      <img src ="famous-people/ai_image/anthropic.jpeg" alt="Anthropic Helion" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: Research</p>
+      <a href="https://www.anthropic.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Hugging Face Spaces</h3>
+      <img src ="famous-people/ai_image/hugging.png" alt="Hugging Face" />
+      <p class="developer">Developer: Hugging Face</p>
+      <p class="category">Category: Apps / Demos</p>
+      <a href="https://huggingface.co/spaces" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>OpenAI API</h3>
+      <img src ="famous-people/ai_image/openai.png" alt="OpenAI API" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: API</p>
+      <a href="https://platform.openai.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Google Cloud PaLM / API</h3>
+      <img src ="famous-people/ai_image/google.jpeg" alt="Google Cloud" />
+      <p class="developer">Developer: Google Cloud</p>
+      <p class="category">Category: API</p>
+      <a href="https://cloud.google.com/vertex-ai/docs/generative-ai" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Anthropic API</h3>
+      <img src ="famous-people/ai_image/anthropic.jpeg" alt="Anthropic" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: API</p>
+      <a href="https://www.anthropic.com/product" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Cohere API</h3>
+      <img src ="famous-people/ai_image/cohera.jpeg" alt="cohera" />
+      <p class="developer">Developer: Cohere</p>
+      <p class="category">Category: API</p>
+      <a href="https://cohere.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Stability API</h3>
+      <img src ="famous-people/ai_image/stability.jpeg" alt="Stability" />
+      <p class="developer">Developer: Stability AI</p>
+      <p class="category">Category: API</p>
+      <a href="https://stability.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Mistral Models</h3>
+      <img src ="famous-people/ai_image/mistral.jpeg" alt="Mistral Models" />
+      <p class="developer">Developer: Mistral AI</p>
+      <p class="category">Category: Models</p>
+      <a href="https://www.mistral.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Claude for Enterprise</h3>
+      <img src ="famous-people/ai_image/claudefor.png" alt="Claude for Enterprise" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: Enterprise</p>
+      <a href="https://www.anthropic.com/enterprise" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>OpenAI Enterprise</h3>
+      <img src ="famous-people/ai_image/openaiinter.jpeg" alt="OpenAI Enterprise" />
+      <p class="developer">Developer: OpenAI</p>
+      <p class="category">Category: Enterprise</p>
+      <a href="https://openai.com/enterprise" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Socratic / Educational AIs</h3>
+      <img src ="famous-people/ai_image/socratic.jpeg" alt="Socratic" />
+      <p class="developer">Developer: Socratic / Google</p>
+      <p class="category">Category: Education</p>
+      <a href="https://socratic.org/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Khanmigo (Khan Academy)</h3>
+      <img src ="famous-people/ai_image/khanmingo.png" alt="Khanmigo" />
+      <p class="developer">Developer: Khan Academy</p>
+      <p class="category">Category: Education AI</p>
+      <a href="https://www.khanacademy.org/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Scratch-like AI tools (Make-A-Scene)</h3>
+      <img src ="famous-people/ai_image/scratch.png" alt="Scratch-like AI Tools" />
+      <p class="developer">Developer: Meta AI</p>
+      <p class="category">Category: Creative</p>
+      <a href="https://ai.facebook.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Zoho AI (Zia)</h3>
+      <img src ="famous-people/ai_image/zoho.jpeg" alt="Zoho" />
+      <p class="developer">Developer: Zoho</p>
+      <p class="category">Category: Productivity</p>
+      <a href="https://www.zoho.com/zia/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>H2O.ai</h3>
+      <img src ="famous-people/ai_image/h2o.jpeg" alt="H2O" />
+      <p class="developer">Developer: H2O.ai</p>
+      <p class="category">Category: Enterprise / AutoML</p>
+      <a href="https://www.h2o.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>DataRobot</h3>
+      <img src ="famous-people/ai_image/data.jpeg" alt="DataRobot" />
+      <p class="developer">Developer: DataRobot</p>
+      <p class="category">Category: Enterprise / AutoML</p>
+      <a href="https://www.datarobot.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Synthesis (audio)</h3>
+      <img src ="famous-people/ai_image/synthesisaudio.jpeg" alt="Synthesis" />
+      <p class="developer">Developer: Synthesys</p>
+      <p class="category">Category: Audio</p>
+      <a href="https://www.synthesys.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Lumen5 (video)</h3>
+      <img src ="famous-people/ai_image/lumen5.png" alt="Lumen5" />
+      <p class="developer">Developer: Lumen5</p>
+      <p class="category">Category: Video / Marketing</p>
+      <a href="https://lumen5.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Pictory</h3>
+      <img src ="famous-people/ai_image/pictory.jpeg" alt="Pictory" />
+      <p class="developer">Developer: Pictory</p>
+      <p class="category">Category: Video / Marketing</p>
+      <a href="https://pictory.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Murphy (AI agent frameworks)</h3>
+      <img src ="famous-people/ai_image/murphy.jpeg" alt="Murphy" />
+      <p class="developer">Developer: various</p>
+      <p class="category">Category: Agent Frameworks</p>
+      <a href="https://github.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>AgentGPT</h3>
+      <img src ="famous-people/ai_image/agent.jpeg" alt="AgentGPT" />
+      <p class="developer">Developer: AgentGPT community</p>
+      <p class="category">Category: Agents</p>
+      <a href="https://agentgpt.reworkd.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Auto-GPT (open-source)</h3>
+      <img src ="famous-people/ai_image/auto.jpeg" alt="Auto-GPT" />
+      <p class="developer">Developer: Open-source community</p>
+      <p class="category">Category: Agents</p>
+      <a href="https://github.com/Significant-Gravitas/Auto-GPT" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>LangChain</h3>
+      <img src ="famous-people/ai_image/langchain.png" alt="LangChain" />
+      <p class="developer">Developer: LangChain</p>
+      <p class="category">Category: Framework / Tooling</p>
+      <a href="https://langchain.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Haystack (Deepset)</h3>
+      <img src ="famous-people/ai_image/haystack.jpeg" alt="Haystack" />
+      <p class="developer">Developer: Deepset</p>
+      <p class="category">Category: Retrieval / RAG</p>
+      <a href="https://deepset.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Pinecone</h3>
+      <img src ="famous-people/ai_image/pinecone.jpeg" alt="Pinecone" />
+      <p class="developer">Developer: Pinecone</p>
+      <p class="category">Category: Vector DB</p>
+      <a href="https://www.pinecone.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Weaviate</h3>
+      <img src ="famous-people/ai_image/weaviate.jpeg" alt="Weaviate" />
+      <p class="developer">Developer: SeMI Technologies</p>
+      <p class="category">Category: Vector DB</p>
+      <a href="https://weaviate.io/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Chroma</h3>
+      <img src ="famous-people/ai_image/chroma.png" alt="Chroma" />
+      <p class="developer">Developer: Chroma</p>
+      <p class="category">Category: Vector DB</p>
+      <a href="https://www.trychroma.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Vercel AI</h3>
+      <img src ="famous-people/ai_image/vercel.webp" alt="Vercel" />
+      <p class="developer">Developer: Vercel</p>
+      <p class="category">Category: Developer Tools</p>
+      <a href="https://vercel.com/ai" target="_blank">Official Site</a>
+    </div>
+  
+    <div class="profile-card">
+      <h3>DeepL Translate</h3>
+      <img src ="famous-people/ai_image/deepl.png" alt="DeepL Translate" />
+      <p class="developer">Developer: DeepL</p>
+      <p class="category">Category: Translation</p>
+      <a href="https://www.deepl.com/translator" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Bing Chat</h3>
+      <img src ="famous-people/ai_image/bing.png" alt="Bing Chat" />
+      <p class="developer">Developer: Microsoft</p>
+      <p class="category">Category: Search / Chat</p>
+      <a href="https://www.bing.com/chat" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>AI21 Studio (Jurassic)</h3>
+      <img src ="famous-people/ai_image/ai21.jpeg" alt="AI21 Studio" />
+      <p class="developer">Developer: AI21 Labs</p>
+      <p class="category">Category: LLM / API</p>
+      <a href="https://www.ai21.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Writer.com</h3>
+      <img src ="famous-people/ai_image/writer.png" alt="Writer" />
+      <p class="developer">Developer: Writer</p>
+      <p class="category">Category: Enterprise Writing AI</p>
+      <a href="https://writer.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Socratic by Google (education)</h3>
+      <img src ="famous-people/ai_image/socratic.jpeg" alt="Socratic by Google" />
+      <p class="developer">Developer: Google</p>
+      <p class="category">Category: Education</p>
+      <a href="https://socratic.org/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Rephrase.ai</h3>
+      <img src ="famous-people/ai_image/rephrase.png" alt="Rephrase" />
+      <p class="developer">Developer: Rephrase.ai</p>
+      <p class="category">Category: Video / Avatars</p>
+      <a href="https://www.rephrase.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Browse.ai (web scraping + AI)</h3>
+      <img src ="famous-people/ai_image/browse.png" alt="Browse" />
+      <p class="developer">Developer: Browse.ai</p>
+      <p class="category">Category: Automation</p>
+      <a href="https://www.browse.ai/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Make.com (AI automations)</h3>
+      <img src ="famous-people/ai_image/make.jpeg" alt="Make" />
+      <p class="developer">Developer: Make</p>
+      <p class="category">Category: Automation</p>
+      <a href="https://www.make.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Zapier AI</h3>
+      <img src ="famous-people/ai_image/zapier.png" alt="Zapier" />
+      <p class="developer">Developer: Zapier</p>
+      <p class="category">Category: Automation / Integrations</p>
+      <a href="https://zapier.com/" target="_blank">Official Site</a>
+    </div>
+    <div class="profile-card">
+      <h3>Claude for Docs</h3>
+      <img src ="famous-people/ai_image/claudefor.png" alt="claude for Docs" />
+      <p class="developer">Developer: Anthropic</p>
+      <p class="category">Category: Productivity</p>
+      <a href="https://www.anthropic.com/" target="_blank">Official Site</a>
+    </div>
+    
+    <div class="profile-card">
+      <h3>YouChat / You.com</h3>
+      <img src ="famous-people/ai_image/you.png" alt="YouChat" />
+      <p class="developer">Developer: You.com</p>
+      <p class="category">Category: Search / Chat</p>
+      <a href="https://you.com/" target="_blank">Official Site</a>
+    </div>
+  
+    </div>
+  </section>
+  <footer><p>© 2025 FamousWorld | Global AI Directory</p></footer>
+</body>
+</html>

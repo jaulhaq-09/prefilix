@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scientists - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchScientists() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">FamousWorld 🌍</h1>
+  </header>
+  <section class="hero scientist-hero">
+    <h2>World's Most Famous Scientists</h2>
+    <p>Learn about the brilliant minds behind science breakthroughs.</p>
+  </section>
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search scientists..." onkeyup="searchScientists()" />
+  </section>
+  <section class="profile-grid">
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/einstein.jpg" alt="Albert Einstein" />
+      <h3>Albert Einstein</h3>
+      <div class="origin-label">Germany / USA</div>
+      <p>Physicist, theory of relativity pioneer.</p>
+      <a href="https://en.wikipedia.org/wiki/Albert_Einstein" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/marie.jpg" alt="Marie Curie" />
+      <h3>Marie Curie</h3>
+      <div class="origin-label">Poland / France</div>
+      <p>Nobel-winning pioneer in radioactivity.</p>
+      <a href="https://en.wikipedia.org/wiki/Marie_Curie" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/isaac.jpg" alt="Isaac Newton" />
+      <h3>Isaac Newton</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Mathematician and physicist, laws of motion and gravity.</p>
+      <a href="https://en.wikipedia.org/wiki/Isaac_Newton" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/nikola.jpg" alt="Nikola Tesla" />
+      <h3>Nikola Tesla</h3>
+      <div class="origin-label">Serbia / USA</div>
+      <p>Inventor and electrical engineer.</p>
+      <a href="https://en.wikipedia.org/wiki/Nikola_Tesla" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/darwin.jpg" alt="Charles Darwin" />
+      <h3>Charles Darwin</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Naturalist, theory of evolution.</p>
+      <a href="https://en.wikipedia.org/wiki/Charles_Darwin" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/stephen.jpg" alt="Stephen Hawking" />
+      <h3>Stephen Hawking</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Theoretical physicist and cosmologist.</p>
+      <a href="https://en.wikipedia.org/wiki/Stephen_Hawking" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/galileo.jpg" alt="Galileo Galilei" />
+      <h3>Galileo Galilei</h3>
+      <div class="origin-label">Italy</div>
+      <p>Father of modern science, astronomer.</p>
+      <a href="https://en.wikipedia.org/wiki/Galileo_Galilei" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/louis.jpg" alt="Louis Pasteur" />
+      <h3>Louis Pasteur</h3>
+      <div class="origin-label">France</div>
+      <p>Microbiologist, vaccination pioneer.</p>
+      <a href="https://en.wikipedia.org/wiki/Louis_Pasteur" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/apj.jpg" alt="A. P. J. Abdul Kalam" />
+      <h3>A. P. J. Abdul Kalam</h3>
+      <div class="origin-label">India</div>
+      <p>Indian "Missile Man" and President.</p>
+      <a href="https://en.wikipedia.org/wiki/A._P._J._Abdul_Kalam" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/niels.jpg" alt="Niels Bohr" />
+      <h3>Niels Bohr</h3>
+      <div class="origin-label">Denmark</div>
+      <p>Founder of quantum theory.</p>
+      <a href="https://en.wikipedia.org/wiki/Niels_Bohr" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/rosalind.jpg" alt="Rosalind Franklin" />
+      <h3>Rosalind Franklin</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Crucial contributor to DNA structure discovery.</p>
+      <a href="https://en.wikipedia.org/wiki/Rosalind_Franklin" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/richard.jpg" alt="Richard Feynman" />
+      <h3>Richard Feynman</h3>
+      <div class="origin-label">USA</div>
+      <p>Nobel Prize-winning theoretical physicist.</p>
+      <a href="https://en.wikipedia.org/wiki/Richard_Feynman" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/ada.jpg" alt="Ada Lovelace" />
+      <h3>Ada Lovelace</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Pioneer of computer programming.</p>
+      <a href="https://en.wikipedia.org/wiki/Ada_Lovelace" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/max.jpg" alt="Max Planck" />
+      <h3>Max Planck</h3>
+      <div class="origin-label">Germany</div>
+      <p>Founder of quantum theory.</p>
+      <a href="https://en.wikipedia.org/wiki/Max_Planck" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/jonas.jpg" alt="Jonas Salk" />
+      <h3>Jonas Salk</h3>
+      <div class="origin-label">USA</div>
+      <p>Developer of polio vaccine.</p>
+      <a href="https://en.wikipedia.org/wiki/Jonas_Salk" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/scientist_img/dmitri.jpg" alt="Dmitri Mendeleev" />
+      <h3>Dmitri Mendeleev</h3>
+      <div class="origin-label">Russia</div>
+      <p>Creator of the periodic table of elements.</p>
+      <a href="https://en.wikipedia.org/wiki/Dmitri_Mendeleev" target="_blank">Wikipedia</a>
+    </div>
+    <div class="profile-card">
+        <img src="famous-people/scientist_img/cv.jpeg" alt="C. V. Raman" />
+        <h3>C. V. Raman</h3>
+        <div class="origin-label">India</div>
+        <p>Nobel laureate for the Raman effect in physics.</p>
+        <a href="https://en.wikipedia.org/wiki/C._V._Raman" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/gregor.jpeg" alt="Gregor Mendel" />
+        <h3>Gregor Mendel</h3>
+        <div class="origin-label">Czech Republic (Austrian Empire)</div>
+        <p>Founder of modern genetics—theory of heredity.</p>
+        <a href="https://en.wikipedia.org/wiki/Gregor_Mendel" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/edwin.jpeg" alt="Edwin Hubble" />
+        <h3>Edwin Hubble</h3>
+        <div class="origin-label">USA</div>
+        <p>Discovered the expanding universe and Hubble's law.</p>
+        <a href="https://en.wikipedia.org/wiki/Edwin_Hubble" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/jocelyn.jpeg" alt="Jocelyn Bell Burnell" />
+        <h3>Jocelyn Bell Burnell</h3>
+        <div class="origin-label">United Kingdom</div>
+        <p>Astronomer who discovered radio pulsars.</p>
+        <a href="https://en.wikipedia.org/wiki/Jocelyn_Bell_Burnell" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/william.jpeg" alt="William Herschel" />
+        <h3>William Herschel</h3>
+        <div class="origin-label">Germany / United Kingdom</div>
+        <p>Discovered planet Uranus and infrared radiation.</p>
+        <a href="https://en.wikipedia.org/wiki/William_Herschel" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/alan.jpeg" alt="Alan Turing" />
+        <h3>Alan Turing</h3>
+        <div class="origin-label">United Kingdom</div>
+        <p>Founder of computer science; codebreaker, Turing machine.</p>
+        <a href="https://en.wikipedia.org/wiki/Alan_Turing" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/werner.jpeg" alt="Werner Heisenberg" />
+        <h3>Werner Heisenberg</h3>
+        <div class="origin-label">Germany</div>
+        <p>Pioneer of quantum mechanics, uncertainty principle.</p>
+        <a href="https://en.wikipedia.org/wiki/Werner_Heisenberg" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/james.jpeg" alt="James Watson" />
+        <h3>James Watson</h3>
+        <div class="origin-label">USA</div>
+        <p>Co-discoverer of the DNA double helix structure.</p>
+        <a href="https://en.wikipedia.org/wiki/James_Watson" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/francis.jpeg" alt="Francis Crick" />
+        <h3>Francis Crick</h3>
+        <div class="origin-label">United Kingdom</div>
+        <p>Co-discoverer of DNA structure, molecular biologist.</p>
+        <a href="https://en.wikipedia.org/wiki/Francis_Crick" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/barbara.jpeg" alt="Barbara McClintock" />
+        <h3>Barbara McClintock</h3>
+        <div class="origin-label">USA</div>
+        <p>Geneticist, discovered "jumping genes" (transposons).</p>
+        <a href="https://en.wikipedia.org/wiki/Barbara_McClintock" target="_blank">Wikipedia</a>
+      </div>
+      
+      <div class="profile-card">
+        <img src="famous-people/scientist_img/srinivasa.jpeg" alt="Srinivasa Ramanujan" />
+        <h3>Srinivasa Ramanujan</h3>
+        <div class="origin-label">India</div>
+        <p>Self-taught mathematician, known for contributions to number theory.</p>
+        <a href="https://en.wikipedia.org/wiki/Srinivasa_Ramanujan" target="_blank">Wikipedia</a>
+      </div>
+      
+  </section>
+  <footer><p>© 2025 FamousWorld | Scientists</p></footer>
+</body>
+</html>

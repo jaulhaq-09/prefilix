@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Politicians - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchPoliticians() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+  <section class="hero politician-hero">
+    <h2>Famous Politicians</h2>
+    <p>Meet leaders who shaped the world’s history and policies.</p>
+  </section>
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search politicians..." onkeyup="searchPoliticians()" />
+  </section>
+  <section class="profile-grid">
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/obama.jpg" alt="Barack Obama" />
+      <h3>Barack Obama</h3>
+      <p>44th President of the United States, known for landmark reforms.</p>
+      <a href="https://barackobama.com/" target="_blank">Official Site</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/xi.jpeg" alt="Xi Jinping" />
+      <h3>Xi Jinping</h3>
+      <p>President of China</p>
+      <a href="https://en.wikipedia.org/wiki/Xi_Jinping" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/joe.jpeg" alt="Joe Biden" />
+      <h3>Joe Biden</h3>
+      <p>46th President of the United States</p>
+      <a href="https://en.wikipedia.org/wiki/Joe_Biden" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/boris.jpeg" alt="Boris Johnson" />
+      <h3>Boris Johnson</h3>
+      <p>Former Prime Minister of the United Kingdom</p>
+      <a href="https://en.wikipedia.org/wiki/Boris_Johnson" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/emmanuel.jpeg" alt="Emmanuel Macron" />
+      <h3>Emmanuel Macron</h3>
+      <p>President of France</p>
+      <a href="https://en.wikipedia.org/wiki/Emmanuel_Macron" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/angela.jpeg" alt="Angela Merkel" />
+      <h3>Angela Merkel</h3>
+      <p>Former Chancellor of Germany</p>
+      <a href="https://en.wikipedia.org/wiki/Angela_Merkel" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/justin.jpeg" alt="Justin Trudeau" />
+      <h3>Justin Trudeau</h3>
+      <p>Prime Minister of Canada</p>
+      <a href="https://en.wikipedia.org/wiki/Justin_Trudeau" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/jair.jpeg" alt="Jair Bolsonaro" />
+      <h3>Jair Bolsonaro</h3>
+      <p>Former President of Brazil</p>
+      <a href="https://en.wikipedia.org/wiki/Jair_Bolsonaro" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/yoush.jpeg" alt="Yoshihide Suga" />
+      <h3>Yoshihide Suga</h3>
+      <p>Former Prime Minister of Japan</p>
+      <a href="https://en.wikipedia.org/wiki/Yoshihide_Suga" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/scott.jpeg" alt="Scott Morrison" />
+      <h3>Scott Morrison</h3>
+      <p>Former Prime Minister of Australia</p>
+      <a href="https://en.wikipedia.org/wiki/Scott_Morrison" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/andres.jpeg" alt="Andrés Manuel López Obrador" />
+      <h3>Andrés Manuel López Obrador</h3>
+      <p>President of Mexico</p>
+      <a href="https://en.wikipedia.org/wiki/Andr%C3%A9s_Manuel_L%C3%B3pez_Obrador" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/cyril.jpeg" alt="Cyril Ramaphosa" />
+      <h3>Cyril Ramaphosa</h3>
+      <p>President of South Africa</p>
+      <a href="https://en.wikipedia.org/wiki/Cyril_Ramaphosa" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/recep.jpeg" alt="Recep Tayyip Erdoğan" />
+      <h3>Recep Tayyip Erdoğan</h3>
+      <p>President of Turkey</p>
+      <a href="https://en.wikipedia.org/wiki/Recep_Tayyip_Erdo%C4%9Fan" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/guis.jpeg" alt="Giuseppe Conte" />
+      <h3>Giuseppe Conte</h3>
+      <p>Former Prime Minister of Italy</p>
+      <a href="https://en.wikipedia.org/wiki/Giuseppe_Conte" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/borispah.jpeg" alt="Boris Pahor" />
+      <h3>Boris Pahor</h3>
+      <p>Slovenian Writer and Politician</p>
+      <a href="https://en.wikipedia.org/wiki/Boris_Pahor" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/antonio.jpeg" alt="Antonio Guterres" />
+      <h3>Antonio Guterres</h3>
+      <p>Secretary-General of United Nations</p>
+      <a href="https://en.wikipedia.org/wiki/Antonio_Guterres" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/mahmoud.jpeg" alt="Mahmoud Ahmadinejad" />
+      <h3>Mahmoud Ahmadinejad</h3>
+      <p>Former President of Iran</p>
+      <a href="https://en.wikipedia.org/wiki/Mahmoud_Ahmadinejad" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/lee.jpeg" alt="Lee Hsien Loong" />
+      <h3>Lee Hsien Loong</h3>
+      <p>Prime Minister of Singapore</p>
+      <a href="https://en.wikipedia.org/wiki/Lee_Hsien_Loong" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/kim.jpeg" alt="Kim Jong-un" />
+      <h3>Kim Jong-un</h3>
+      <p>Supreme Leader of North Korea</p>
+      <a href="https://en.wikipedia.org/wiki/Kim_Jong-un" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/michelle.jpeg" alt="Michelle Bachelet" />
+      <h3>Michelle Bachelet</h3>
+      <p>Former President of Chile</p>
+      <a href="https://en.wikipedia.org/wiki/Michelle_Bachelet" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/angela.jpeg" alt="Angela Merkel" />
+      <h3>Angela Merkel</h3>
+      <p>Former Chancellor of Germany</p>
+      <a href="https://en.wikipedia.org/wiki/Angela_Merkel" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/abdullah.jpeg" alt="Abdullah II of Jordan" />
+      <h3>Abdullah II</h3>
+      <p>King of Jordan</p>
+      <a href="https://en.wikipedia.org/wiki/Abdullah_II_of_Jordan" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/bill.jpeg" alt="Bill Clinton" />
+      <h3>Bill Clinton</h3>
+      <p>42nd President of the United States</p>
+      <a href="https://en.wikipedia.org/wiki/Bill_Clinton" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/ronald.jpeg" alt="Ronald Reagan" />
+      <h3>Ronald Reagan</h3>
+      <p>40th President of the United States</p>
+      <a href="https://en.wikipedia.org/wiki/Ronald_Reagan" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/tarun.jpeg" alt="Tarun Gandhi" />
+      <h3>Tarun Gandhi</h3>
+      <p>Indian politician</p>
+      <a href="https://en.wikipedia.org/wiki/Tarun_Gandhi" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/stephen.jpeg" alt="Stephen Harper" />
+      <h3>Stephen Harper</h3>
+      <p>Former Prime Minister of Canada</p>
+      <a href="https://en.wikipedia.org/wiki/Stephen_Harper" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/muhammad.jpeg" alt="Muhammad Ali Jinnah" />
+      <h3>Muhammad Ali Jinnah</h3>
+      <p>Founder of Pakistan</p>
+      <a href="https://en.wikipedia.org/wiki/Muhammad_Ali_Jinnah" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/politicians_img/indira.jpeg" alt="Indira Gandhi" />
+      <h3>Indira Gandhi</h3>
+      <p>Former Prime Minister of India</p>
+      <a href="https://en.wikipedia.org/wiki/Indira_Gandhi" target="_blank">Wikipedia</a>
+    </div>
+    
+  </section>
+  <footer><p>© 2025 FamousWorld | Politicians</p></footer>
+</body>
+</html>

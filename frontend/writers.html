@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Writers - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchCompanies() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+  <header class="navbar">
+    <h1 class="logo">FamousWorld 🌍</h1>
+  </header>
+
+  <section class="hero company-hero">
+    <h2>Top Famous Writers</h2>
+    <p>Explore renowned writers who shaped literature worldwide.</p>
+  </section>
+
+  <section class="search-section">
+    <input type="text" id="searchInput" placeholder="Search writers..." onkeyup="searchCompanies()" />
+  </section>
+
+  <section class="profile-grid">
+    <div class="profile-card">
+      <img src="famous-people/writers_img/williamshake.jpeg" alt="William Shakespeare" />
+      <h3>William Shakespeare</h3>
+      <div class="origin-label">England</div>
+      <p>English playwright and poet, widely regarded as one of the greatest writers in English literature.</p>
+      <a href="https://en.wikipedia.org/wiki/William_Shakespeare" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/george.jpeg" alt="George Orwell" />
+      <h3>George Orwell</h3>
+      <div class="origin-label">England</div>
+      <p>Author of influential dystopian novels including "1984" and "Animal Farm".</p>
+      <a href="https://en.wikipedia.org/wiki/George_Orwell" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/jk.jpeg" alt="J.K. Rowling" />
+      <h3>J.K. Rowling</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Author of the hugely popular Harry Potter fantasy series.</p>
+      <a href="https://en.wikipedia.org/wiki/J._K._Rowling" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/ernest.jpeg" alt="Ernest Hemingway" />
+      <h3>Ernest Hemingway</h3>
+      <div class="origin-label">USA</div>
+      <p>Renowned American novelist and short story writer, Nobel Prize winner in Literature.</p>
+      <a href="https://en.wikipedia.org/wiki/Ernest_Hemingway" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/leo.jpeg" alt="Leo Tolstoy" />
+      <h3>Leo Tolstoy</h3>
+      <div class="origin-label">Russia</div>
+      <p>Author of epic novels "War and Peace" and "Anna Karenina".</p>
+      <a href="https://en.wikipedia.org/wiki/Leo_Tolstoy" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/jane.jpeg" alt="Jane Austen" />
+      <h3>Jane Austen</h3>
+      <div class="origin-label">England</div>
+      <p>Known for novels such as "Pride and Prejudice" and "Sense and Sensibility".</p>
+      <a href="https://en.wikipedia.org/wiki/Jane_Austen" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/franz.jpeg" alt="Franz Kafka" />
+      <h3>Franz Kafka</h3>
+      <div class="origin-label">Austria-Hungary (now Czech Republic)</div>
+      <p>Famous for surreal and existential works including "The Metamorphosis".</p>
+      <a href="https://en.wikipedia.org/wiki/Franz_Kafka" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/mark.jpeg" alt="Mark Twain" />
+      <h3>Mark Twain</h3>
+      <div class="origin-label">USA</div>
+      <p>Author of classic American literature like "The Adventures of Tom Sawyer".</p>
+      <a href="https://en.wikipedia.org/wiki/Mark_Twain" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/virginia.jpeg" alt="Virginia Woolf" />
+      <h3>Virginia Woolf</h3>
+      <div class="origin-label">England</div>
+      <p>Pioneering modernist author, known for "Mrs Dalloway" and "To the Lighthouse".</p>
+      <a href="https://en.wikipedia.org/wiki/Virginia_Woolf" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/rabin.jpeg" alt="Rabindranath Tagore" />
+      <h3>Rabindranath Tagore</h3>
+      <div class="origin-label">India</div>
+      <p>Nobel laureate poet and writer, famous for "Gitanjali".</p>
+      <a href="https://en.wikipedia.org/wiki/Rabindranath_Tagore" target="_blank">Wikipedia</a>
+    </div>
+
+    <div class="profile-card">
+      <img src="famous-people/writers_img/miguel.jpeg" alt="Miguel de Cervantes" />
+      <h3>Miguel de Cervantes</h3>
+      <div class="origin-label">Spain</div>
+      <p>Author of "Don Quixote", a foundational work of modern Western literature.</p>
+      <a href="https://en.wikipedia.org/wiki/Miguel_de_Cervantes" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/charles.jpeg" alt="Charles Dickens" />
+      <h3>Charles Dickens</h3>
+      <div class="origin-label">England</div>
+      <p>Victorian novelist known for "Oliver Twist" and "A Christmas Carol".</p>
+      <a href="https://en.wikipedia.org/wiki/Charles_Dickens" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/gabriel.jpeg" alt="Gabriel García Márquez" />
+      <h3>Gabriel García Márquez</h3>
+      <div class="origin-label">Colombia</div>
+      <p>Nobel Prize-winning author of "One Hundred Years of Solitude".</p>
+      <a href="https://en.wikipedia.org/wiki/Gabriel_Garc%C3%ADa_M%C3%A1rquez" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/jrr.jpeg" alt="J.R.R. Tolkien" />
+      <h3>J.R.R. Tolkien</h3>
+      <div class="origin-label">United Kingdom</div>
+      <p>Author of "The Hobbit" and "The Lord of the Rings" trilogy.</p>
+      <a href="https://en.wikipedia.org/wiki/J._R._R._Tolkien" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/haruki.jpeg" alt="Haruki Murakami" />
+      <h3>Haruki Murakami</h3>
+      <div class="origin-label">Japan</div>
+      <p>Widely acclaimed for blending magical realism and contemporary culture.</p>
+      <a href="https://en.wikipedia.org/wiki/Haruki_Murakami" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/isaac.jpeg" alt="Isaac Asimov" />
+      <h3>Isaac Asimov</h3>
+      <div class="origin-label">Russia/USA</div>
+      <p>Prolific science fiction writer, best known for the "Foundation" series.</p>
+      <a href="https://en.wikipedia.org/wiki/Isaac_Asimov" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/james.jpeg" alt="James Joyce" />
+      <h3>James Joyce</h3>
+      <div class="origin-label">Ireland</div>
+      <p>Influential modernist author of "Ulysses" and "Dubliners".</p>
+      <a href="https://en.wikipedia.org/wiki/James_Joyce" target="_blank">Wikipedia</a>
+    </div>
+    
+    <div class="profile-card">
+      <img src="famous-people/writers_img/chinua.jpeg" alt="Chinua Achebe" />
+      <h3>Chinua Achebe</h3>
+      <div class="origin-label">Nigeria</div>
+      <p>Prominent African novelist, best known for "Things Fall Apart".</p>
+      <a href="https://en.wikipedia.org/wiki/Chinua_Achebe" target="_blank">Wikipedia</a>
+    </div>
+    
+  </section>
+
+  <footer><p>© 2025 FamousWorld | Renowned Writers</p></footer>
+</body>
+</html>

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Companies - Profilix</title>
+    <link rel="stylesheet" href="style.css" />
+    <script>
+      function searchCompanies() {
+        const input = document.getElementById("searchInput");
+        const filter = input.value.toLowerCase();
+        const cards = document.querySelectorAll(".profile-card");
+        cards.forEach(card => {
+          const name = card.querySelector("h3").textContent.toLowerCase();
+          card.style.display = name.includes(filter) ? "" : "none";
+        });
+      }
+    </script>
+  </head>
+  <body>
+    <header class="navbar">
+      <h1 class="logo">Profilix 🌍</h1>
+    </header>
+
+    <section class="hero company-hero">
+  <h2>Top Online Retailers</h2>
+  <p>Your guide to the biggest and most trusted names in e-commerce.</p>
+</section>
+
+
+    <section class="search-section">
+      <input
+        type="text"
+        id="searchInput"
+        placeholder="Search companies..."
+        onkeyup="searchCompanies()"
+      />
+    </section>
+
+    <section class="profile-grid">
+
+      <!-- e-commerce and streaming platforms -->
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/amazon.jpeg" alt="Amazon Logo" />
+        <h3>Amazon</h3>
+        <p>Founder: Jeff Bezos</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.amazon.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/flip.png" alt="Flipkart Logo" />
+        <h3>Flipkart</h3>
+        <p>Founders: Sachin Bansal & Binny Bansal</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.flipkart.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/ebay.png" alt="eBay Logo" />
+        <h3>eBay</h3>
+        <p>Founder: Pierre Omidyar</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.ebay.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/ali.png" alt="Alibaba Logo" />
+        <h3>Alibaba</h3>
+        <p>Founder: Jack Ma</p>
+        <div class="origin-label">China</div>
+        <a href="https://www.alibaba.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/aliexp.png" alt="AliExpress Logo" />
+        <h3>AliExpress</h3>
+        <p>Part of Alibaba Group</p>
+        <div class="origin-label">China</div>
+        <a href="https://www.aliexpress.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/wal.png" alt="Walmart Logo" />
+        <h3>Walmart</h3>
+        <p>Founder: Sam Walton</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.walmart.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/insta.png" alt="Instamart Logo" />
+        <h3>Instamart</h3>
+        <p>Part of Swiggy</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.instamart.in" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/big.png" alt="BigBasket Logo" />
+        <h3>BigBasket</h3>
+        <p>Founders: Hari Menon et al.</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.bigbasket.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/jio.png" alt="JioMart Logo" />
+        <h3>JioMart</h3>
+        <p>Part of Reliance Industries</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.jiomart.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/blink.png" alt="Blinkit Logo" />
+        <h3>Blinkit (formerly Grofers)</h3>
+        <p>Founders: Albinder Dhindsa & Saurabh Kumar</p>
+        <div class="origin-label">India</div>
+        <a href="https://blinkit.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/netflix.png" alt="Netflix Logo" />
+        <h3>Netflix</h3>
+        <p>Founders: Reed Hastings & Marc Randolph</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.netflix.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/spotify.jpeg" alt="Spotify Logo" />
+        <h3>Spotify</h3>
+        <p>Founders: Daniel Ek & Martin Lorentzon</p>
+        <div class="origin-label">Sweden</div>
+        <a href="https://www.spotify.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/shop.png" alt="Shopify Logo" />
+        <h3>Shopify</h3>
+        <p>Founders: Tobias Lütke, Daniel Weinand, & Scott Lake</p>
+        <div class="origin-label">Canada</div>
+        <a href="https://www.shopify.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/etsy.png" alt="Etsy Logo" />
+        <h3>Etsy</h3>
+        <p>Founders: Rob Kalin, Chris Maguire, and Haim Schoppik</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.etsy.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/rak.png" alt="Rakuten Logo" />
+        <h3>Rakuten</h3>
+        <p>Founder: Hiroshi Mikitani</p>
+        <div class="origin-label">Japan</div>
+        <a href="https://www.rakuten.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/zala.png" alt="Zalando Logo" />
+        <h3>Zalando</h3>
+        <p>Founders: Robert Gentz & David Schneider</p>
+        <div class="origin-label">Germany</div>
+        <a href="https://www.zalando.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/mynt.jpeg" alt="Myntra Logo" />
+        <h3>Myntra</h3>
+        <p>Founded by Mukesh Bansal</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.myntra.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/snap.png" alt="Snapdeal Logo" />
+        <h3>Snapdeal</h3>
+        <p>Founders: Kunal Bahl & Rohit Bansal</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.snapdeal.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/lazada.jpeg" alt="Lazada Logo" />
+        <h3>Lazada</h3>
+        <p>Founded by Rocket Internet, now Alibaba</p>
+        <div class="origin-label">Singapore</div>
+        <a href="https://www.lazada.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/disney.jpeg" alt="Disney+ Logo" />
+        <h3>Disney+</h3>
+        <p>Part of The Walt Disney Company</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.disneyplus.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/disn+hos.jpeg" alt="Hotstar Logo" />
+        <h3>Disney+ Hotstar</h3>
+        <p>Owned by The Walt Disney Company India</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.hotstar.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/amazprim.jpeg" alt="Prime Video Logo" />
+        <h3>Amazon Prime Video</h3>
+        <p>Part of Amazon</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.primevideo.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/hulu.jpeg" alt="Hulu Logo" />
+        <h3>Hulu</h3>
+        <p>Founded by Jason Kilar (ex-CEO); owned by Disney</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.hulu.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/crun.jpeg" alt="Crunchyroll Logo" />
+        <h3>Crunchyroll</h3>
+        <p>Founders: Kun Gao, James Lin, and others</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.crunchyroll.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/sonyliv.jpeg" alt="SonyLIV Logo" />
+        <h3>SonyLIV</h3>
+        <p>Owned by Sony Pictures Networks India</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.sonyliv.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/zee5.png" alt="ZEE5 Logo" />
+        <h3>ZEE5</h3>
+        <p>Owned by Zee Entertainment Enterprises</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.zee5.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/apptv.png" alt="Apple TV+ Logo" />
+        <h3>Apple TV+</h3>
+        <p>Part of Apple Inc.</p>
+        <div class="origin-label">USA</div>
+        <a href="https://tv.apple.com" target="_blank">Official Site</a>
+      </div>
+
+      <!-- Additional 15 profiles -->
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/coup.png" alt="Coupang Logo" />
+        <h3>Coupang</h3>
+        <p>Founder: Bom Kim</p>
+        <div class="origin-label">South Korea</div>
+        <a href="https://www.coupang.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/shein.jpeg" alt="Shein Logo" />
+        <h3>Shein</h3>
+        <p>Founder: Chris Xu</p>
+        <div class="origin-label">China</div>
+        <a href="https://www.shein.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/way.png" alt="Wayfair Logo" />
+        <h3>Wayfair</h3>
+        <p>Founders: Niraj Shah & Steve Conine</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.wayfair.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/bh.png" alt="B&H Photo Video Logo" />
+        <h3>B&H Photo Video</h3>
+        <p>Founders: Herman Schreiber & Associates</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.bhphotovideo.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/grab.jpeg" alt="GrabMart Logo" />
+        <h3>GrabMart</h3>
+        <p>Part of Grab Holdings</p>
+        <div class="origin-label">Singapore</div>
+        <a href="https://www.grab.com/sg/grabmart" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/peac.jpeg" alt="Peacock Logo" />
+        <h3>Peacock</h3>
+        <p>Owned by NBCUniversal</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.peacocktv.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/applearcade.png" alt="Apple Arcade Logo" />
+        <h3>Apple Arcade</h3>
+        <p>Part of Apple Inc.</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.apple.com/apple-arcade" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/brit.png" alt="BritBox Logo" />
+        <h3>BritBox</h3>
+        <p>Founded by BBC and ITV</p>
+        <div class="origin-label">UK/USA</div>
+        <a href="https://www.britbox.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/para.png" alt="Paramount+ Logo" />
+        <h3>Paramount+</h3>
+        <p>Owned by Paramount Global</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.paramountplus.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/disc.jpeg" alt="Discovery+ Logo" />
+        <h3>Discovery+</h3>
+        <p>Owned by Discovery Inc.</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.discoveryplus.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/acast.png" alt="Acast Logo" />
+        <h3>Acast</h3>
+        <p>Podcast platform</p>
+        <div class="origin-label">Sweden</div>
+        <a href="https://www.acast.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/discord.png" alt="Discord Logo" />
+        <h3>Discord</h3>
+        <p>Founded by Jason Citron & Stan Vishnevskiy</p>
+        <div class="origin-label">USA</div>
+        <a href="https://discord.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/vimeo.png" alt="Vimeo Logo" />
+        <h3>Vimeo</h3>
+        <p>Founded by Jake Lodwick & Zach Klein</p>
+        <div class="origin-label">USA</div>
+        <a href="https://vimeo.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/twitch.png" alt="Twitch Logo" />
+        <h3>Twitch</h3>
+        <p>Founded by Justin Kan and Emmett Shear</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.twitch.tv" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/peer.png" alt="PeerTube Logo" />
+        <h3>PeerTube</h3>
+        <p>Open-source decentralized video platform</p>
+        <div class="origin-label">France</div>
+        <a href="https://joinpeertube.org" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/aud.png" alt="Audible Logo" />
+        <h3>Audible</h3>
+        <p>Part of Amazon</p>
+        <div class="origin-label">USA</div>
+        <a href="https://www.audible.com" target="_blank">Official Site</a>
+      </div>
+
+      <div class="profile-card">
+        <img src="famous-people/ecommerce_img/zepto.jpeg" alt="Zepto Logo" />
+        <h3>Zepto</h3>
+        <p>Indian quick-commerce grocery delivery company</p>
+        <div class="origin-label">India</div>
+        <a href="https://www.zepto.com" target="_blank">Official Site</a>
+      </div>
+      
+      <!-- E-commerce Platforms -->
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/ebay.png" alt="eBay Logo" />
+  <h3>eBay</h3>
+  <p>USA</p>
+  <a href="https://www.ebay.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/etsy.png" alt="Etsy Logo" />
+  <h3>Etsy</h3>
+  <p>USA</p>
+  <a href="https://www.etsy.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/coup.png" alt="Coupang Logo" />
+  <h3>Coupang</h3>
+  <p>South Korea</p>
+  <a href="https://www.coupang.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/shein.jpeg" alt="Shein Logo" />
+  <h3>Shein</h3>
+  <p>China</p>
+  <a href="https://www.shein.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/mynt.jpeg" alt="Myntra Logo" />
+  <h3>Myntra</h3>
+  <p>India</p>
+  <a href="https://www.myntra.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/snap.png" alt="Snapdeal Logo" />
+  <h3>Snapdeal</h3>
+  <p>India</p>
+  <a href="https://www.snapdeal.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/lazada.jpeg" alt="Lazada Logo" />
+  <h3>Lazada</h3>
+  <p>Singapore</p>
+  <a href="https://www.lazada.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/way.png" alt="Wayfair Logo" />
+  <h3>Wayfair</h3>
+  <p>USA</p>
+  <a href="https://www.wayfair.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/bh.png" alt="B&H Photo Video Logo" />
+  <h3>B&H Photo Video</h3>
+  <p>USA</p>
+  <a href="https://www.bhphotovideo.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/grab.jpeg" alt="GrabMart Logo" />
+  <h3>GrabMart</h3>
+  <p>Singapore</p>
+  <a href="https://www.grab.com/sg/grabmart" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/tar.png" alt="Target Logo" />
+  <h3>Target</h3>
+  <p>USA</p>
+  <a href="https://www.target.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/best.jpeg" alt="Best Buy Logo" />
+  <h3>Best Buy</h3>
+  <p>USA</p>
+  <a href="https://www.bestbuy.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/tata.png" alt="TataCLIQ Logo" />
+  <h3>TataCLIQ</h3>
+  <p>India</p>
+  <a href="https://www.tatacliq.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/mesh.png" alt="Meesho Logo" />
+  <h3>Meesho</h3>
+  <p>India</p>
+  <a href="https://www.meesho.com" target="_blank">Official Site</a>
+</div>
+
+<!-- Entertainment Platforms -->
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/voot.png" alt="Voot Logo" />
+  <h3>Voot</h3>
+  <a href="https://www.voot.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/alt.jpeg" alt="ALTBalaji Logo" />
+  <h3>ALTBalaji</h3>
+  <a href="https://www.altbalaji.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/mx.png" alt="MX Player Logo" />
+  <h3>MX Player</h3>
+  <a href="https://www.mxplayer.in" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/jiocine.jpeg" alt="JioCinema Logo" />
+  <h3>JioCinema</h3>
+  <a href="https://www.jiocinema.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/hbo.jpeg" alt="HBO Max Logo" />
+  <h3>HBO Max / Max</h3>
+  <a href="https://www.hbomax.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/tubi.png" alt="Tubi Logo" />
+  <h3>Tubi</h3>
+  <a href="https://www.tubi.tv" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/curi.jpeg" alt="Curiosity Stream Logo" />
+  <h3>Curiosity Stream</h3>
+  <a href="https://curiositystream.com" target="_blank">Official Site</a>
+</div>
+
+<!-- Educational Platforms -->
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/khan.png" alt="Khan Academy Logo" />
+  <h3>Khan Academy</h3>
+  <a href="https://www.khanacademy.org" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/coup.png" alt="Coursera Logo" />
+  <h3>Coursera</h3>
+  <a href="https://www.coursera.org" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/udemy.png" alt="Udemy Logo" />
+  <h3>Udemy</h3>
+  <a href="https://www.udemy.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/edx.jpeg" alt="edX Logo" />
+  <h3>edX</h3>
+  <a href="https://www.edx.org" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/udacity.jpeg" alt="Udacity Logo" />
+  <h3>Udacity</h3>
+  <a href="https://www.udacity.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/academic.jpeg" alt="Academic Earth Logo" />
+  <h3>Academic Earth</h3>
+  <a href="https://academicearth.org" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/ixl.png" alt="IXL Learning Logo" />
+  <h3>IXL Learning</h3>
+  <a href="https://www.ixl.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/quiz.jpeg" alt="Quizlet Logo" />
+  <h3>Quizlet</h3>
+  <a href="https://quizlet.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/study.jpeg" alt="Study.com Logo" />
+  <h3>Study.com</h3>
+  <a href="https://www.study.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/linked.png" alt="LinkedIn Learning Logo" />
+  <h3>LinkedIn Learning</h3>
+  <a href="https://www.linkedin.com/learning" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/class.jpeg" alt="ClassDojo Logo" />
+  <h3>ClassDojo</h3>
+  <a href="https://www.classdojo.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/see.png" alt="Seesaw Logo" />
+  <h3>Seesaw</h3>
+  <a href="https://web.seesaw.me" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/brain.jpeg" alt="BrainPOP Logo" />
+  <h3>BrainPOP</h3>
+  <a href="https://www.brainpop.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/near.png" alt="Nearpod Logo" />
+  <h3>Nearpod</h3>
+  <a href="https://nearpod.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/pbs.jpeg" alt="PBS Kids Logo" />
+  <h3>PBS Kids</h3>
+  <a href="https://pbskids.org" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/teach.png" alt="TeachThought Logo" />
+  <h3>TeachThought</h3>
+  <a href="https://www.teachthought.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/flip.jpeg" alt="Flipgrid Logo" />
+  <h3>Flipgrid</h3>
+  <a href="https://info.flip.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/epic.png" alt="GetEpic Logo" />
+  <h3>GetEpic</h3>
+  <a href="https://www.getepic.com" target="_blank">Official Site</a>
+</div>
+
+<div class="profile-card">
+  <img src="famous-people/ecommerce_img/hapara.png" alt="Hapara Logo" />
+  <h3>Hapara</h3>
+  <a href="https://hapara.com" target="_blank">Official Site</a>
+</div>
+
+    </section>
+    <footer>
+      <p>© 2025 FamousWorld | Leading Companies</p>
+    </footer>
+  </body>
+</html>

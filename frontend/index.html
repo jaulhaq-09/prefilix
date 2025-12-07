@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profilix – Global Personalities</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    :root {
+      --main-bg: #eef2f7;
+      --modal-bg: #fff;
+      --modal-text: #222b40;
+      --accent: #00aaff;
+      --modal-shadow: #009bff3a;
+    }
+    body.dark-mode {
+      --main-bg: #13131c;
+      --modal-bg: #232337;
+      --modal-text: #f3f6ff;
+      --accent: #0a96cc;
+      --modal-shadow: #216bff2a;
+      background: var(--main-bg);
+      color: var(--modal-text);
+      transition: background 0.2s, color 0.2s;
+    }
+    body { background: var(--main-bg); color: var(--modal-text); transition: background .2s, color .2s;}
+    .navbar { background: var(--accent);}
+    .navbar, .logo, .nav-links a { color: #fff;}
+    .dark-toggle-btn {
+      background: none; border: 1px solid #00aaff; color: #00aaff;
+      font-weight: bold; border-radius: 15px; padding: 6px 18px; margin-left: 20px;
+      cursor: pointer; transition: background .2s, color .2s;
+    }
+    body.dark-mode .navbar, body.dark-mode footer { background: #232337 !important; }
+    body.dark-mode .dark-toggle-btn { border: 1px solid #fff; color: #fff;}
+    .modal-overlay {
+      position: fixed;
+      z-index: 10001;
+      inset: 0;
+      background: rgba(19,32,73,0.6);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      animation: fadeIn 0.21s;
+    }
+    @keyframes fadeIn { 0% { opacity:0; } 100% { opacity:1; } }
+    .modal-box {
+      background: var(--modal-bg);
+      color: var(--modal-text);
+      border-radius: 18px;
+      max-width: 1000px;
+      width: 98vw;
+      max-height: 655px;
+      box-shadow: 0 7px 44px var(--modal-shadow);
+      position: relative;
+      padding: 0;
+      display: flex;
+      flex-direction: row;
+      align-items: stretch;
+      overflow: hidden;
+      animation: modalPop .34s;
+    }
+    @keyframes modalPop { 0% {transform: scale(0.7);} 60% {transform: scale(1.07);} 100% {transform: scale(1);} }
+    .close-modal-btn {
+      position: absolute;
+      top: 9px; right: 13px;
+      font-size: 2.2rem;
+      background: none; border: none; color: var(--accent);
+      opacity: .7; font-weight: bold; cursor: pointer;
+      z-index: 30; transition: color 0.2s, opacity 0.2s;
+    }
+    .close-modal-btn:hover { opacity: 1; color: #de2d27; }
+    .modal-tabs {
+      min-width: 210px;
+      max-width: 250px;
+      background: rgba(0,170,255,0.07);
+      padding: 32px 14px;
+      border-right: 1px solid #e6eaf5;
+      display: flex;
+      flex-direction: column;
+      gap: 19px;
+      align-items: flex-start;
+    }
+    .modal-tab-btn {
+      background: none; border: none;
+      color: var(--accent); font-size: 1.09em; font-weight: 700;
+      padding: 7px 20px; border-radius: 14px; cursor: pointer; margin-bottom: 5px;
+      transition: background .15s, color .13s;
+    }
+    .modal-tab-btn.active {
+      background: var(--accent); color: #fff;
+      box-shadow: 0 4px 14px #009bff44;
+    }
+    .modal-content-area {
+      flex: 1 1 auto;
+      padding: 39px 30px 0 30px;
+      height: 610px; min-width: 320px; overflow-y: auto; position: relative;
+      background: transparent;
+    }
+    .tab-panel { display: none; }
+    .tab-panel.active { display:block; }
+    /* Profile Info */
+    .profile-modal-img { display: block; max-width: 145px; max-height: 145px; border-radius: 50%; margin: 0 auto 16px auto; box-shadow: 0 4px 18px #009bea22;}
+    .profile-modal-name { font-size: 2rem; font-weight: bold; margin-bottom: 8px; text-align: center; color: #185f8f;}
+    .profile-modal-desc { font-size: 1.13rem; margin-bottom: 13px; color: #444c67; text-align: center;}
+    .profile-modal-link {
+      display: block; background: linear-gradient(90deg,#00aaff,#34e2fa 90%);
+      color: #fff; padding: 9px 22px; border-radius: 22px;
+      text-decoration: none; font-weight: bold; font-size: 1rem;
+      margin: 10px auto; box-shadow: 0 2px 8px #17bbf98a;
+      width: fit-content; transition: background .2s; text-align: center;
+    }
+    .profile-modal-link:hover, .profile-modal-link:focus {
+      background: linear-gradient(90deg, #34e2fa 10%, #00aaff 90%);
+      color: #fff;
+    }
+    .bookmark-btn {
+      background: none;
+      border: none;
+      font-size: 1.38em;
+      color: #f7b500;
+      margin: 0 0 0 7px;
+      vertical-align: middle;
+      cursor: pointer;
+      user-select: none;
+      transition: color .19s;
+    }
+    .bookmark-btn.bookmarked { color: #00aaff; }
+    /* Website tab */
+    .modal-iframe { border: none; width: 99%; min-height: 310px; height: 49vh; border-radius: 12px; box-shadow: 0 2px 14px #aaf2f428; margin-top: 6px;}
+
+    .popout-btn {
+      display: inline-block;
+      margin: 7px 0 0 0;
+      padding: 6px 20px;
+      border-radius: 13px;
+      background: #e6f8ff;
+      color: #158cdf;
+      font-weight: 600;
+      font-size: 1rem;
+      border: none;
+      cursor: pointer;
+      transition: background .18s, color .13s;
+    }
+    .popout-btn:hover { background: #00aaff; color: #fff; }
+    /* Recent tab */
+    .recent-list { margin: 17px 2vw; font-size: 1em; color: #344068; line-height: 1.45; list-style: decimal inside;}
+    .recent-list a { color: #2679bd; font-weight: 700; text-decoration: underline; transition: color .19s;}
+    .recent-list a:hover {color:var(--accent);}
+    .recent-list .bookmark-btn {font-size: 1.28em; margin-left: 11px;}
+    body.dark-mode .modal-box { background: #232337; color: #f3f6ff;}
+    body.dark-mode .modal-tab-btn.active {background: #2679bd;}
+    body.dark-mode .modal-content-area {background: #232337;}
+    body.dark-mode .profile-modal-name {color: #79d3ff;}
+    body.dark-mode .profile-modal-desc {color: #aacbfd;}
+    body.dark-mode .popout-btn {background:#1c447d; color:#b4ebff;}
+    body.dark-mode .popout-btn:hover {background:#158cdf; color:#fff;}
+    body.dark-mode .profile-modal-link {background:#2679bd;}
+    /* Responsive */
+    @media (max-width:900px){.modal-box{max-width:99vw;height:88vh;}.modal-content-area{height:340px;}}
+    @media (max-width:700px){.modal-tabs{min-width:120px;max-width:150px;}.modal-content-area{padding:24px 4vw 0 2vw;} }
+    :root {
+  --main-bg: #eef2f7;
+  --modal-bg: #fff;
+  --modal-text: #222b40;
+  --accent: #00aaff;
+  --modal-shadow: #009bff3a;
+}
+body.dark-mode {
+  --main-bg: #121622;
+  --modal-bg: #232337;
+  --modal-text: #f3f6ff;
+  --accent: #208974;
+  --modal-shadow: #216bff2a;
+  background: var(--main-bg);
+  color: var(--modal-text);
+  transition: background 0.2s, color 0.2s;
+}
+body { 
+  background: var(--main-bg); 
+  color: var(--modal-text); 
+  font-family: 'Segoe UI', Arial, sans-serif;
+  transition: background .2s, color .2s;
+  min-height: 100vh;
+}
+.navbar { 
+  background: var(--accent); 
+  color: #fff; 
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding: 19px 4vw 19px 4vw;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 2px 8px #009bff20;
+}
+.logo { font-size: 2.3em; font-weight: 900; letter-spacing: 0.05em;}
+nav ul.nav-links {
+  display: flex;
+  gap: 22px;
+  padding: 0; margin: 0; list-style: none;
+  font-size: 1.08em;
+}
+nav ul.nav-links li a {
+  color: #fff; text-decoration: none; font-weight: 600; 
+  transition: color .19s;
+}
+nav ul.nav-links li a:hover {
+  color: #d5f8ff; text-decoration: underline;
+}
+.dark-toggle-btn {
+  background: none; border: 1px solid #00aaff; color: #00aaff;
+  font-weight: bold; border-radius: 15px; padding: 9px 22px; margin-left: 20px; cursor: pointer; transition: background .2s, color .2s;
+}
+body.dark-mode .navbar, body.dark-mode footer { background: #232337 !important; }
+body.dark-mode .dark-toggle-btn { border: 1px solid #fff; color: #fff;}
+/* ---------------- DASHBOARD/MAIN WIDGETS ------------------ */
+.hero {
+  text-align:center;
+  background: none;
+  padding: 38px 5vw 23px 5vw;
+}
+.hero h2 { font-size: 2.15em; font-weight: 700; color: #155db5; letter-spacing: 0.01em;}
+.hero p { font-size: 1.13em; color: #31486c; max-width: 520px; margin: 10px auto 0 auto; }
+
+.search-section {
+  text-align: center;
+  margin-bottom: 24px;
+}
+#searchInput, #dashboardSearch {
+  width:98%; max-width:740px;
+  padding: 1.2em 1.8em;
+  border-radius: 19px;
+  border: 1.8px solid #c6d1eb;
+  font-size: 1.11em; font-weight:500;
+  outline: none;
+  transition: border .15s, background .13s;
+  box-shadow: 0 1.5px 14px #b1daf628;
+  background: #fcfdff;
+  color:#232735;
+}
+#searchInput:focus, #dashboardSearch:focus {
+  border-color: var(--accent); background: #fafdff;
+}
+
+.dashboard {
+  max-width:1240px;
+  margin: 32px auto 0 auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 30px 18px;
+  padding: 0 3vw;
+  
+}
+.dashboard-widget {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 3px 14px #b0bcfd25;
+  padding: 1.5em 1.2em 1.2em 1.2em;
+  min-height: 160px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  font-size: 1.07em;
+  
+}
+.dashboard-search { grid-column: 1/4; margin-bottom:12px; }
+
+.quick-links-tile {
+  background: var(--accent);
+  color: white;
+  border-radius: 10px;
+  padding: 15px 19px;
+  font-weight: 700;
+  display: inline-block;
+  margin: 12px 8px 0 0;
+  cursor: pointer;
+  font-size: 1em;
+  box-shadow: 0 2px 8px #009bff29;
+  transition: background .14s;
+}
+.quick-links-tile:hover { background: #009bff; }
+
+.bookmarks-bar span {
+  background: #e4f9ff;
+  color: #086183;
+  margin-right: 8px;
+  padding: 12px 22px;
+  border-radius: 9px;
+  text-decoration: none; font-weight: 600;
+  display: inline-block; margin-bottom: 8px;
+  box-shadow: 0 2px 9px #b3eefc22;
+  cursor: pointer; font-size: 1em;
+}
+
+.history-widget-item {
+  margin-bottom:12px; padding-bottom:5px;
+  color: #397cd6;
+  border-bottom: 1px solid #eaf5ff;
+  word-break: break-all;
+  font-size: 1em;
+}
+.bg-picker {display: flex; flex-wrap: wrap; gap: 10px; margin-top:14px;}
+.bg-thumb {
+  width: 56px; height: 56px;
+  border-radius: 10px; object-fit: cover; cursor: pointer;
+  border: 2.4px solid #dde5ed;
+  box-shadow: 0 2px 9px #b7dafb42;
+  transition: border .18s, transform .12s;
+}
+.bg-thumb:hover { border:2.4px solid #00aaff; transform: scale(1.07);}
+.notes-widget textarea {
+  width: 97.5%; min-height: 66px; border-radius:14px;
+  border:1.5px solid #d2e3fa; padding:13px; margin-top:13px; font-size:1em;
+  box-shadow: 0 2px 8px #d0e8ff19; resize:vertical;
+}
+.notes-widget button {
+  background: var(--accent); color:#fff; border:none;
+  padding:11px 22px; margin-top:9px; border-radius:13px; font-weight:600;
+  font-size:1em; cursor:pointer; transition:background .13s;
+}
+.notes-widget button:hover { background: #19a6ff; }
+
+/* ---------- MODAL OVERLAY ------------ */
+.modal-overlay {
+  position: fixed;
+  z-index: 10001;
+  inset: 0;
+  background: rgba(19,32,73,0.65);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.21s;
+}
+@keyframes fadeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+.modal-box {
+  background: var(--modal-bg);
+  color: var(--modal-text);
+  border-radius: 18px;
+  width: 96vw;
+  max-width: 480px;
+  max-height: 94vh;
+  box-shadow: 0 7px 44px var(--modal-shadow);
+  position: relative;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  overflow-y: auto;
+  animation: modalPop .27s;
+}
+@keyframes modalPop { 0% {transform: scale(0.7);} 60% {transform: scale(1.07);} 100% {transform: scale(1);} }
+.close-modal-btn {
+  position: absolute;
+  top: 13px; right: 17px;
+  font-size: 2.18rem;
+  background: none; border: none; color: var(--accent);
+  opacity: .7; font-weight: bold; cursor: pointer;
+  z-index: 18; transition: color 0.2s, opacity 0.2s;
+}
+.close-modal-btn:hover { opacity: 1; color: #de2d27; }
+.modal-tabs { display: flex; gap: 9px; padding: 25px 18px 0 18px;}
+.modal-tab-btn {
+  background: none; border: none; color: var(--accent); font-size:1.08em;font-weight:700;
+  padding:8px 16px; border-radius:14px; cursor:pointer; margin-bottom:5px;
+  transition: background .13s;
+}
+.modal-tab-btn.active {background: var(--accent); color: #fff;}
+.modal-content-area { flex:1 1 auto; padding:19px 18px 15px 18px; background:transparent;}
+.tab-panel { display:none; }
+.tab-panel.active { display:block; }
+.profile-modal-link,
+.popout-btn {
+  background: var(--accent); color: #fff; padding:9px 16px; border-radius:22px;
+  border:none; font-weight:600;font-size:1em; margin:11px auto 5px auto; box-shadow:0 2px 8px #17bbf982;transition:background .16s;text-align:center;
+  display:inline-block;
+}
+.profile-modal-link:hover, .popout-btn:hover { background: #19a6ff;}
+/* Responsive: */
+@media (max-width:950px) {
+  .dashboard { grid-template-columns:1fr 1fr; }
+  .dashboard-search { grid-column:1/3; }
+}
+@media (max-width:700px) {
+  .dashboard { grid-template-columns:1fr; grid-gap:18px;}
+  .dashboard-search { grid-column:1/2; }
+  .hero, .search-section, .dashboard-widget { padding-left:5vw; padding-right:5vw;}
+  .modal-box{max-width:99vw;}
+}
+
+
+  </style>
+  <script>
+    // Dark mode toggle for whole page
+    document.addEventListener('DOMContentLoaded', function(){
+      const darkBtn = document.createElement('button');
+      darkBtn.className = 'dark-toggle-btn';
+      darkBtn.textContent = '🌚 Dark Mode';
+      document.querySelector('.navbar').appendChild(darkBtn);
+      let isDark = localStorage.getItem('profilixDark');
+      if(isDark==='1'){document.body.classList.add('dark-mode');darkBtn.textContent='🌞 Light Mode';}
+      darkBtn.onclick = function(){
+        document.body.classList.toggle('dark-mode');
+        if(document.body.classList.contains('dark-mode')){ darkBtn.textContent='🌞 Light Mode'; localStorage.setItem('profilixDark','1');}
+        else{ darkBtn.textContent='🌚 Dark Mode'; localStorage.setItem('profilixDark','0');}
+      }
+    });
+
+    // Modal overlay with advanced features
+    document.addEventListener('DOMContentLoaded', function () {
+      // Modal setup
+      const modalOverlay = document.getElementById('modalOverlay');
+      const modalBox = modalOverlay.querySelector('.modal-box');
+      const closeBtn = modalOverlay.querySelector('.close-modal-btn');
+      const tabBtns = Array.from(modalBox.querySelectorAll('.modal-tab-btn'));
+      const tabPanels = Array.from(modalBox.querySelectorAll('.tab-panel'));
+      let modalViewData = { img:'', name:'', desc:'', link:'', iframe:'', src:'', bookmarked:false };
+      let userHistory = JSON.parse(localStorage.getItem('profilixHistory')||'[]');
+      let bookmarks = JSON.parse(localStorage.getItem('profilixBookmarks')||'[]');
+
+      function switchTab(idx){
+        tabBtns.forEach((t,i)=>t.classList.toggle('active',i==idx));
+        tabPanels.forEach((p,i)=>p.classList.toggle('active',i==idx));
+      }
+
+      // Show Modal
+      function showModal({img,name,desc,link,iframe,src,bookmarked}) {
+        // Info Tab
+        modalBox.querySelector('.modal-info').innerHTML = `
+          ${img ? `<img class="profile-modal-img" src="${img}" alt="${name}"/>` : ""}
+          <div class="profile-modal-name">${name||''}
+            <button class="bookmark-btn${bookmarked?' bookmarked':''}" title="Bookmark">&#9733;</button>
+          </div>
+          <div class="profile-modal-desc">${desc||''}</div>
+          ${link ? `<a class="profile-modal-link" href="${link}" target="_blank">View Official Site</a>` : ""}
+        `;
+        // Website Tab
+        if(iframe || link || src) {
+          modalBox.querySelector('.modal-iframe-preview').innerHTML = `
+            <button class="popout-btn" onclick="window.open('${iframe||link||src}','_blank')">Pop Out Site</button>
+            <iframe class="modal-iframe" src="${iframe||link||src}" sandbox="allow-scripts allow-same-origin allow-popups"></iframe>
+          `;
+        } else {
+          modalBox.querySelector('.modal-iframe-preview').innerHTML = '<p style="margin:30px;text-align:center;">No website found!</p>';
+        }
+        // Recent Tab
+        updateRecentTab();
+        // Activate
+        modalOverlay.style.display='flex';
+        switchTab(0);
+        closeBtn.focus();
+        modalOverlay.setAttribute('aria-hidden','false');
+        document.body.style.overflow='hidden';
+
+        // Bookmark handler (modal Info)
+        modalBox.querySelector('.bookmark-btn').onclick = function(){
+          if(bookmarks.some(b=>b.url===link)){
+            bookmarks = bookmarks.filter(b=>b.url!==link);
+            this.classList.remove('bookmarked');
+          } else {
+            bookmarks.unshift({name,img,desc,url:link,when:new Date().toLocaleTimeString(),src:link});
+            this.classList.add('bookmarked');
+          }
+          localStorage.setItem('profilixBookmarks',JSON.stringify(bookmarks));
+          updateRecentTab();
+        }
+      }
+
+      // Recent/Bookmarks Tab
+      function updateRecentTab(){
+        const panel = modalBox.querySelector('.modal-recent');
+        let out = `<h3 style="margin-bottom:8px;">Recent Visits</h3>`;
+        if(userHistory.length === 0) {
+          out += `<p style="text-align:center;">No recent visits yet.</p>`;
+        } else {
+          out += `<ul class="recent-list">${
+            userHistory.slice(0,6).map(item =>
+              `<li>
+                <a href="#" onclick="event.preventDefault();window.open('${item.url}','_blank');">${item.name}</a>
+                <span style="font-size:0.9em;color:#999;"> (${item.when})</span>
+                <button class="bookmark-btn${bookmarks.some(b=>b.url===item.url)?' bookmarked':''}" 
+                  title="Bookmark" onclick="event.stopPropagation();event.preventDefault();${bookmarks.some(b=>b.url===item.url)?'':'addBookmark(`'+item.url+'`)'}">&#9733;</button>
+              </li>`
+            ).join('')
+          }</ul>`;
+        }
+        out += `<hr><h3 style="margin-bottom:8px;">Bookmarked</h3>`;
+        if(bookmarks.length===0){
+          out += `<p style="text-align:center;">No bookmarks yet.</p>`;
+        } else {
+          out += `<ul class="recent-list">${
+            bookmarks.slice(0,6).map(item =>
+              `<li>
+                <a href="#" onclick="event.preventDefault();window.open('${item.url}','_blank');">${item.name}</a>
+                <span style="font-size:0.9em;color:#999;"> (${item.when})</span>
+              </li>`
+            ).join('')
+          }</ul>`;
+        }
+        panel.innerHTML = out;
+      }
+      window.addBookmark = function(url){
+        let item = userHistory.find(h=>h.url===url);
+        if(item){
+          if(!bookmarks.some(b=>b.url===url)){
+            bookmarks.unshift(item);
+            localStorage.setItem('profilixBookmarks',JSON.stringify(bookmarks));
+            updateRecentTab();
+          }
+        }
+      };
+
+      closeBtn.addEventListener('click', closeModal);
+      modalOverlay.addEventListener('click', function (e) {
+        if (e.target === modalOverlay) closeModal();
+      });
+      document.addEventListener('keydown',function(e){
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'Tab' && modalOverlay.style.display==='flex'){
+          closeBtn.focus();
+          e.preventDefault();
+        }
+      });
+
+      // For categories (home page)
+      document.querySelectorAll('.category-card').forEach(card=>{
+        card.addEventListener('click',function(e){
+          e.preventDefault();
+          const name = card.textContent.trim();
+          const src = card.getAttribute('href');
+          modalViewData = {
+            img: '', name, desc:'', link:src, iframe:src,src:src,
+            bookmarked:bookmarks.some(b=>b.url===src)
+          };
+          showModal(modalViewData);
+          addToHistory({name,url:src});
+        });
+      });
+
+      // For profile cards (directory pages)
+      document.querySelectorAll('.profile-card').forEach(card=>{
+        card.addEventListener('click',function(){
+          const img = card.querySelector('img') ? card.querySelector('img').src : '';
+          const name = card.querySelector('h3') ? card.querySelector('h3').textContent : '';
+          const desc = card.querySelector('p') ? card.querySelector('p').textContent : '';
+          const linkTag = card.querySelector('a');
+          const link = linkTag ? linkTag.href : '';
+          modalViewData = {
+            img,name,desc,link,iframe:link,src:link,
+            bookmarked:bookmarks.some(b=>b.url===link)
+          };
+          showModal(modalViewData);
+          addToHistory({name,url:link});
+        });
+      });
+
+      function addToHistory(item){
+        if(!item || !item.url)return;
+        item.when = (new Date()).toLocaleTimeString();
+        userHistory = userHistory.filter(i=>i.url!==item.url);
+        userHistory.unshift(item);
+        if(userHistory.length>7) userHistory.length=7;
+        localStorage.setItem('profilixHistory',JSON.stringify(userHistory));
+      }
+
+      // Tab navigation (side-by-side)
+      tabBtns.forEach((tab,i)=> tab.addEventListener('click',()=> switchTab(i)));
+    });
+  </script>
+</head>
+<body>
+  <header class="navbar" role="banner">
+    <h1 class="logo">Profilix 🌍</h1>
+    <nav aria-label="Primary navigation">
+      <ul class="nav-links">
+        <li><a href="#categories">Categories</a></li>
+        <li><a href="#about">About</a></li>
+      </ul>
+    </nav>
+    <!-- Dark Mode button will auto-inject here -->
+  </header>
+  <main>
+    <section class="hero" role="region" aria-label="Introduction">
+      <h2>Discover the World's Most Inspiring Personalities</h2>
+      <p>Explore the lives and official websites of global icons — from actors to scientists, vloggers to musicians.</p>
+    </section>
+    <section class="search-section" role="search">
+      <input type="search" id="searchInput" placeholder="Search categories..." onkeyup="filterCategories()" aria-label="Search categories" />
+    </section>
+    <section id="categories" class="categories" role="list" aria-label="Categories">
+      <!-- Example links; replace with your actual links/profiles -->
+      <a href="ai.html" class="category-card" role="listitem" tabindex="0">AI Tools</a>
+      <a href="company.html" class="category-card" role="listitem" tabindex="0">Company</a>
+      <a href="scientists.html" class="category-card" role="listitem" tabindex="0">Scientists</a>
+      <a href="ecommerce.html" class="category-card" role="listitem" tabindex="0">E-Commerce</a>
+      <a href="writers.html" class="category-card" role="listitem" tabindex="0">Writers</a>
+      <a href="athletes.html" class="category-card" role="listitem" tabindex="0">Athletes</a>
+      <a href="politicians.html" class="category-card" role="listitem" tabindex="0">Politicians</a>
+      <a href="vloggers.html" class="category-card" role="listitem" tabindex="0">Vloggers</a>
+      <a href="actors.html" class="category-card" role="listitem" tabindex="0">Actors</a>
+      <a href="actresses.html" class="category-card" role="listitem" tabindex="0">Actresses</a>
+      <a href="musicians.html" class="category-card" role="listitem" tabindex="0">Musicians</a>
+    </section>
+    <section id="about" class="about" role="region" aria-label="About Profilix" style="max-width: 700px; margin: 0 auto; padding: 0 20px 50px;">
+      <h2>About Profilix</h2>
+      <p>
+        Profilix is a free knowledge-sharing platform connecting you to biographies and official websites of prominent personalities globally.
+      </p>
+    </section>
+    <section class="widget-card">
+  <h3 style="color:#2677c7;margin-top:0;">My Bookmarks</h3>
+  <div id="bookmarksList"></div>
+  <input type="text" id="bookmarkName" placeholder="Title/Description" style="margin-top:9px;padding:7px 10px;border-radius:7px;border:1.5px solid #bae8f6;font-size:.98em;">
+  <input type="url" id="bookmarkURL" placeholder="https://link.com" style="padding:7px 10px;border-radius:7px;border:1.5px solid #bae8f6;font-size:.98em;">
+  <button onclick="addBookmark()" style="background:#20a6f8;color:#fff;border:none;margin-left:9px;padding:7px 18px;border-radius:7px;font-weight:700;">Add</button>
+</section>
+
+  </main>
+  <!-- Modal/overlay for advanced features -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true" tabindex="-1">
+    <div class="modal-box" role="dialog" aria-modal="true" aria-label="Profile info and preview">
+      <button class="close-modal-btn" aria-label="Close">&times;</button>
+      <div class="modal-tabs">
+        <button class="modal-tab-btn active" type="button">Info</button>
+        <button class="modal-tab-btn" type="button">Website</button>
+        <button class="modal-tab-btn" type="button">Recent/Bookmarks</button>
+      </div>
+      <div class="modal-content-area">
+        <div class="tab-panel modal-info active"></div>
+        <div class="tab-panel modal-iframe-preview"></div>
+        <div class="tab-panel modal-recent"></div>
+      </div>
+    </div>
+  </div>
+  <div class="dashboard-grid">
+  <!-- ... existing cat-cards ... -->
+  <!-- At the end add: -->
+  <section class="widget-card">
+    <h3 style="color:#2677c7;margin-top:0;">Recent Activity</h3>
+    <div id="recentList"></div>
+  </section>
+</div>
+
+  <footer role="contentinfo">
+    <p>© 2025 Profilix | Made with ❤️</p>
+  </footer>
+</body>
+</html>

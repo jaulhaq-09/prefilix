@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Famous Vloggers - FamousWorld</title>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    function searchVloggers() {
+      const input = document.getElementById("searchInput");
+      const filter = input.value.toLowerCase();
+      const cards = document.querySelectorAll(".profile-card");
+      cards.forEach(card => {
+        let name = card.querySelector("h3").textContent.toLowerCase();
+        card.style.display = name.includes(filter) ? "" : "none";
+      });
+    }
+  </script>
+</head>
+<body>
+<header class="navbar">
+  <h1 class="logo">FamousWorld 🌍</h1>
+</header>
+
+<section class="hero vlogger-hero">
+  <h2>Famous Vloggers Around The World</h2>
+  <p>Discover top vloggers from multiple countries and their social channels.</p>
+</section>
+
+<section class="search-section">
+  <input type="text" id="searchInput" placeholder="Search vloggers..." onkeyup="searchVloggers()" />
+</section>
+
+<section class="profile-grid">
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/sourav.jpeg" alt="Sourav Joshi" />
+    <h3>Sourav Joshi</h3>
+    <div class="origin-label">India</div>
+   <a href="https://www.youtube.com/@SouravJoshiVlogs" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/ashish.jpeg" alt="Ashish Chanchlani Vines" />
+    <h3>Ashish Chanchlani Vines</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@AshishChanchlaniVines" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/elvis.jpeg" alt="Elvish Yadav Vlogs" />
+    <h3>Elvish Yadav Vlogs</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@ElvishYadav" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/prajakta.jpeg" alt="Prajakta Koli (MostlySane)" />
+    <h3>Prajakta Koli (MostlySane)</h3>
+    <div class="origin-label">Indonesia</div>
+    <a href="https://www.youtube.com/@MostlySane" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/nikhil.jpeg" alt="Mumbiker Nikhil" />
+    <h3>Mumbiker Nikhil</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@MumbikerNikhil" target="_blank">YouTube Channel</a>
+  </div>
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/nisha.jpeg" alt="Nisha Madhulika" />
+    <h3>Nisha Madhulika</h3>
+    <div class="origin-label">Indonesia</div>
+    <a href="https://www.youtube.com/@NishaMadhulika" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/jatt.jpg" alt="Jatt Prabhjot" />
+   <h3>Jatt Prabhjot</h3>
+   <div class="origin-label">India</div>
+   <a href="https://www.youtube.com/@jattprabhjot" target="_blank">YouTube Channel</a>
+ </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/carry.jpg" alt="CarryMinati" />
+    <h3>CarryMinati</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@CarryMinati" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+   <img src="famous-people/vloggers_img/technicalguruji.jpg" alt="TechnicalGuruji" />
+    <h3>Technical Guruji</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@TechnicalGuruji" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/bhuvan.jpg" alt="BhuvanBam" />
+    <h3>Bhuvan Bam</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/user/BhuvanBam" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/irfan.jpg" alt="IrfanJunejo" />
+    <h3>Irfan Junejo</h3>
+    <div class="origin-label">Pakistan</div>
+    <a href="https://www.youtube.com/@IrfanJunejo" target="_blank">YouTube Channel</a>
+  </div>
+  
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/mooroo.jpg" alt="Mooroo" />
+    <h3>Mooroo</h3>
+    <div class="origin-label">Pakistan</div>
+    <a href="https://www.youtube.com/@Mooroo" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/jafry.jpg" alt="ShahveerJafry" />
+    <h3>Shahveer Jafry</h3>
+    <div class="origin-label">Pakistan</div>
+    <a href="https://www.youtube.com/@ShahveerJafry" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/liza.jpg" alt="李子柒Liziqi" />
+    <h3>Li Ziqi</h3>
+    <div class="origin-label">China</div>
+    <a href="https://www.youtube.com/@李子柒Liziqi" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/yeah.jpg" alt="MsYeah" />
+    <h3>Ms Yeah</h3>
+    <div class="origin-label">China</div>
+    <a href="https://www.youtube.com/@MsYeah" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/korean.jpg" alt="KoreanEnglishman" />
+    <h3>Korean Englishman</h3>
+    <div class="origin-label">South Korea</div>
+    <a href="https://www.youtube.com/@KoreanEnglishman" target="_blank">YouTube Channel</a>
+  </div>
+  
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/joan.jpg" alt="JoanKim" />
+    <h3>Joan Kim</h3>
+    <div class="origin-label">South Korea</div>
+    <a href="https://www.youtube.com/@JoanKim" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/jini.jpg" alt="HeyJini" />
+    <h3>Hey Jini</h3>
+    <div class="origin-label">South Korea</div>
+    <a href="https://www.youtube.com/@HeyJini" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+  <img src="famous-people/vloggers_img/raditya.jpg" alt="RADITYADIKA" />
+    <h3>Raditya Dika</h3>
+    <div class="origin-label">Indonesia</div>
+    <a href="https://www.youtube.com/@RADITYADIKA" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/atta.jpg" alt="AttaHalilintar" />
+    <h3>Atta Halilintar</h3>
+    <div class="origin-label">Indonesia</div>
+    <a href="https://www.youtube.com/@AttaHalilintar" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/ria.jpg" alt="RiaRicis" />
+    <h3>Ria Ricis</h3>
+    <div class="origin-label">Indonesia</div>
+    <a href="https://www.youtube.com/@RiaRicis" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/cyprien.jpg" alt="Cyprien" />
+    <h3>Cyprien</h3>
+    <div class="origin-label">France</div>
+    <a href="https://www.youtube.com/@cyprien" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/natoo.jpg" alt="Natoo" />
+    <h3>Natoo</h3>
+    <div class="origin-label">France</div>
+    <a href="https://www.youtube.com/@Natoo" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/squeezie.jpg" alt="Squeezie" />
+    <h3>Squeezie</h3>
+    <div class="origin-label">France</div>
+    <a href="https://www.youtube.com/@Squeezie" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/favij.jpg" alt="FavijTV" />
+    <h3>Favij</h3>
+    <div class="origin-label">Italy</div>
+    <a href="https://www.youtube.com/@FavijTV" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/sofia.jpg" alt="SofiaViscardi" />
+    <h3>Sofia Viscardi</h3>
+    <div class="origin-label">Italy</div>
+    <a href="https://www.youtube.com/@SofiaViscardi" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/luis.jpg" alt="LuisSal" />
+    <h3>Luis Sal</h3>
+    <div class="origin-label">Italy</div>
+    <a href="https://www.youtube.com/@LuisSal" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/sisan.jpg" alt="SisanBaniya" />
+    <h3>Sisan Baniya</h3>
+    <div class="origin-label">Nepal</div>
+    <a href="https://www.youtube.com/@SisanBaniya" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/beast.jpg" alt="MrBeast" />
+    <h3>MrBeast</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@MrBeast" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/casey.jpg" alt="CaseyNeistat" />
+    <h3>Casey Neistat</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@CaseyNeistat" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/zoe.jpg" alt="Zoella" />
+    <h3>Zoella (Zoe Sugg)</h3>
+    <div class="origin-label">United Kingdom</div>
+    <a href="https://www.youtube.com/@Zoella" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/emma.jpg" alt="EmmaChamberlain" />
+    <h3>Emma Chamberlain</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@EmmaChamberlain" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/lilly.jpg" alt="LillySingh" />
+    <h3>Lilly Singh</h3>
+    <div class="origin-label">Canada</div>
+    <a href="https://www.youtube.com/@LillySingh" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/pew.jpg" alt="PewDiePie" />
+    <h3>PewDiePie (Felix Kjellberg)</h3>
+    <div class="origin-label">Sweden</div>
+    <a href="https://www.youtube.com/@PewDiePie" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+     <img src="famous-people/vloggers_img/ksi.jpg" alt="KSI" />
+    <h3>KSI (Olajide Olatunji)</h3>
+    <div class="origin-label">United Kingdom</div>
+    <a href="https://www.youtube.com/@KSI" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+ <img src="famous-people/vloggers_img/ryan.jpg" alt="nigahiga" />
+    <h3>Ryan Higa</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@nigahiga" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/liza.jpg" alt="Liza" />
+    <h3>Liza Koshy</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@Liza" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/yuya.jpg" alt="Yuya" />
+    <h3>Yuya</h3>
+    <div class="origin-label">Mexico</div>
+    <a href="https://www.youtube.com/@YouMakeFashion" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/alan.jpg" alt="AlanWalker" />
+    <h3>Alan Walker</h3>
+    <div class="origin-label">United Kingdom / Norway</div>
+    <a href="https://www.youtube.com/@AlanWalker" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/markipiler.jpg" alt="Markiplier" />
+    <h3>Markiplier</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@Markiplier" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/dude.jpg" alt="DudePerfect" />
+    <h3>Dude Perfect</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@DudePerfect" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/rosanna.jpg" alt="RosannaPansino" />
+    <h3>Rosanna Pansino</h3>
+    <div class="origin-label">United States</div>
+    <a href="https://www.youtube.com/@RosannaPansino" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/anurag.jpeg" alt="Anurag Dobhal (The UK07 Rider)" />
+    <h3>Anurag Dobhal (The UK07 Rider)</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@theuk07rider" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/leki.jpeg" alt="Leki Rider (Lakshman Goswami)" />
+    <h3>Rosanna PansinoLeki Rider (Lakshman Goswami)</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@LekiRider" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/vishakha.webp" alt="RiderGirl Vishakha (Vishakha Fulsunge)" />
+    <h3>RiderGirl Vishakha (Vishakha Fulsunge)</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@RiderGirlVishakha" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/jasminder.jpeg" alt="JS Films (Jasminder Singh)" />
+    <h3>JS Films (Jasminder Singh)</h3>
+    <div class="origin-label">India</div>
+    <a href="https://www.youtube.com/@JSFilms" target="_blank">YouTube Channel</a>
+  </div>
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/chase.jpeg" alt="Chaseontwowheels " />
+    <h3>Chaseontwowheels </h3>
+    <div class="origin-label">USA</div>
+    <a href="https://www.youtube.com/@Chaseontwowheels" target="_blank">YouTube Channel</a>
+  </div> 
+
+  <div class="profile-card">
+    <img src="famous-people/vloggers_img/baron.jpeg" alt="Baron Von Grumble" />
+    <h3>Baron Von Grumble</h3>
+    <div class="origin-label">UK</div>
+    <a href="https://www.youtube.com/@BaronVonGrumble" target="_blank">YouTube Channel</a>
+  </div>
+
+</section>
+<footer><p>© 2025 FamousWorld | Famous Vloggers</p></footer>
+</body>
+</html>
