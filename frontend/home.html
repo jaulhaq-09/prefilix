@@ -5,6 +5,7 @@
   <title>Profilix – Sign In</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.ico" />
+  <script src="assets/js/api.js"></script>
   <style>
     body {
       background:
@@ -311,16 +312,32 @@
       const pass = document.getElementById("password").value;
       const errorBox = document.getElementById("formError");
       const mainBtn = document.getElementById("mainBtn");
-      mainBtn.disabled = true; mainBtn.textContent="...";
-      setTimeout(function(){ mainBtn.disabled=false; mainBtn.textContent="Sign In"; },420);
+      
       if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){
         errorBox.textContent = "Enter a valid email address."; return false;
       } else if(pass.length<5){
         errorBox.textContent = "Password must be at least 5 characters."; return false;
       }
+      
       errorBox.textContent = "";
-      // DEMO: Replace with real API call.
-      setTimeout(function(){window.location.href="index.html";},500);
+      mainBtn.disabled = true;
+      mainBtn.textContent = "Signing In...";
+
+      try {
+        const res = await ProfilixAPI.login(email, pass);
+        if (res.ok && res.data.success) {
+          mainBtn.textContent = "Success! Redirecting...";
+          setTimeout(() => { window.location.href = "index.html"; }, 600);
+        } else {
+          mainBtn.disabled = false;
+          mainBtn.textContent = "Sign In";
+          errorBox.textContent = (res.data && res.data.message) ? res.data.message : "Invalid email or password.";
+        }
+      } catch (err) {
+        mainBtn.disabled = false;
+        mainBtn.textContent = "Sign In";
+        errorBox.textContent = "Connection error. Please try again.";
+      }
       return false;
     }
   </script>

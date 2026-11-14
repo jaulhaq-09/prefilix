@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Writers - FamousWorld</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Writers - Profilix</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/js/api.js"></script>
   <script>
-    function searchCompanies() {
+    function searchWriters() {
       const input = document.getElementById("searchInput");
       const filter = input.value.toLowerCase();
       const cards = document.querySelectorAll(".profile-card");
@@ -19,16 +20,19 @@
 </head>
 <body>
   <header class="navbar">
-    <h1 class="logo">FamousWorld 🌍</h1>
+    <div style="display:flex;align-items:center;gap:18px;">
+      <a href="index.html" class="logo" style="text-decoration:none;color:#fff;">Profilix 🌍</a>
+      <a href="index.html" style="color:#d5f8ff;text-decoration:none;font-weight:600;font-size:0.95em;">← All Categories</a>
+    </div>
   </header>
 
-  <section class="hero company-hero">
+  <section class="hero writer-hero">
     <h2>Top Famous Writers</h2>
     <p>Explore renowned writers who shaped literature worldwide.</p>
   </section>
 
   <section class="search-section">
-    <input type="text" id="searchInput" placeholder="Search writers..." onkeyup="searchCompanies()" />
+    <input type="text" id="searchInput" placeholder="Search writers..." onkeyup="searchWriters()" />
   </section>
 
   <section class="profile-grid">

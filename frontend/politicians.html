@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Politicians - FamousWorld</title>
-  <link rel="stylesheet" href="style.css" />
+  <title>Politicians - Profilix</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/js/api.js"></script>
   <script>
     function searchPoliticians() {
       const input = document.getElementById("searchInput");
@@ -18,7 +19,12 @@
   </script>
 </head>
 <body>
-  <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+  <header class="navbar">
+    <div style="display:flex;align-items:center;gap:18px;">
+      <a href="index.html" class="logo" style="text-decoration:none;color:#fff;">Profilix 🌍</a>
+      <a href="index.html" style="color:#d5f8ff;text-decoration:none;font-weight:600;font-size:0.95em;">← All Categories</a>
+    </div>
+  </header>
   <section class="hero politician-hero">
     <h2>Famous Politicians</h2>
     <p>Meet leaders who shaped the world’s history and policies.</p>

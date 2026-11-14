@@ -5,6 +5,7 @@
   <title>Profilix – Create Account</title>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <link rel="icon" href="favicon.ico" />
+  <script src="assets/js/api.js"></script>
   <style>
     body {
       background: linear-gradient(120deg,#eaf7ff 0%,#e1efee 80%);
@@ -139,11 +140,15 @@
     </section>
   </main>
   <script>
+    let userAvatarData = '';
     function previewAvatar(event){
       const file = event.target.files[0];
       if(file){
         const reader = new FileReader();
-        reader.onload = function(e){ document.getElementById('avatarImg').src = e.target.result; };
+        reader.onload = function(e){
+          userAvatarData = e.target.result;
+          document.getElementById('avatarImg').src = userAvatarData;
+        };
         reader.readAsDataURL(file);
       }
     }
@@ -159,15 +164,31 @@
       const password2 = document.getElementById('regpass2').value;
       const errorBox = document.getElementById('registerError');
       const btn = document.getElementById('registerBtn');
-      btn.disabled = true; btn.textContent = "Registering…";
-      setTimeout(()=>{ btn.disabled=false; btn.textContent = "Create Account"; }, 900);
-      if(name.length<2) { errorBox.textContent = "Enter your name."; return false;}
+
+      if(name.length < 2) { errorBox.textContent = "Enter your full name."; return false; }
       if(!/^[^@]+@[^@]+\.[^@]+$/.test(email)){ errorBox.textContent = "Enter a valid email address."; return false; }
-      if(password.length<5){ errorBox.textContent = "Password minimum 5 characters."; return false;}
-      if(password!==password2){ errorBox.textContent = "Passwords do not match."; return false;}
+      if(password.length < 5){ errorBox.textContent = "Password must be at least 5 characters."; return false; }
+      if(password !== password2){ errorBox.textContent = "Passwords do not match."; return false; }
+
       errorBox.textContent = "";
-      // DEMO ONLY: Replace with your real API call!
-      setTimeout(function(){window.location.href="home.html";},1100);
+      btn.disabled = true;
+      btn.textContent = "Registering...";
+
+      try {
+        const res = await ProfilixAPI.register(name, email, password, userAvatarData);
+        if (res.ok && res.data.success) {
+          btn.textContent = "Account Created! Redirecting...";
+          setTimeout(() => { window.location.href = "index.html"; }, 700);
+        } else {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+          errorBox.textContent = (res.data && res.data.message) ? res.data.message : "Registration failed.";
+        }
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "Create Account";
+        errorBox.textContent = "Connection error. Please try again.";
+      }
       return false;
     }
   </script>

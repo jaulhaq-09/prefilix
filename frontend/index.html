@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Profilix – Global Personalities</title>
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="assets/style.css" />
+  <script src="assets/js/api.js"></script>
   <style>
     :root {
       --main-bg: #eef2f7;
@@ -502,15 +503,80 @@ body.dark-mode .dark-toggle-btn { border: 1px solid #fff; color: #fff;}
         }
         panel.innerHTML = out;
       }
-      window.addBookmark = function(url){
-        let item = userHistory.find(h=>h.url===url);
-        if(item){
-          if(!bookmarks.some(b=>b.url===url)){
-            bookmarks.unshift(item);
-            localStorage.setItem('profilixBookmarks',JSON.stringify(bookmarks));
-            updateRecentTab();
+      // Close modal implementation
+      function closeModal() {
+        modalOverlay.style.display = 'none';
+        modalOverlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = 'auto';
+      }
+      window.closeModal = closeModal;
+
+      // Filter categories implementation
+      function filterCategories() {
+        const input = document.getElementById('searchInput');
+        const filter = (input ? input.value : '').toLowerCase().trim();
+        const cards = document.querySelectorAll('#categories .category-card');
+        cards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          card.style.display = text.includes(filter) ? '' : 'none';
+        });
+      }
+      window.filterCategories = filterCategories;
+
+      // Full-stack Bookmark syncing
+      async function loadBookmarks() {
+        const listDiv = document.getElementById('bookmarksList');
+        if (!listDiv) return;
+        const res = await ProfilixAPI.getBookmarks();
+        if (res.ok && res.data.bookmarks) {
+          bookmarks = res.data.bookmarks;
+          if (bookmarks.length === 0) {
+            listDiv.innerHTML = '<p style="color:#789;font-size:0.95em;margin:8px 0;">No bookmarks saved yet.</p>';
+          } else {
+            listDiv.innerHTML = bookmarks.map(b => `
+              <div style="display:flex;align-items:center;justify-content:space-between;background:#f0f7ff;padding:8px 14px;border-radius:10px;margin-bottom:8px;box-shadow:0 1px 4px rgba(0,0,0,0.06);">
+                <div>
+                  <a href="${b.url}" target="_blank" style="font-weight:700;color:#0077b6;text-decoration:none;font-size:1.02em;">${b.title}</a>
+                  <span style="font-size:0.85em;color:#6c757d;margin-left:8px;">${b.url}</span>
+                </div>
+                <button onclick="removeBookmarkItem(${b.id})" style="background:none;border:none;color:#e63946;cursor:pointer;font-weight:bold;font-size:1.3em;line-height:1;" title="Delete bookmark">&times;</button>
+              </div>
+            `).join('');
           }
+        } else {
+          listDiv.innerHTML = '<p style="color:#789;font-size:0.95em;margin:8px 0;"><a href="home.html" style="color:#0077b6;font-weight:bold;">Sign in</a> to save and sync your bookmarks across devices.</p>';
         }
+      }
+      loadBookmarks();
+
+      window.addBookmark = async function(customUrl, customName) {
+        const titleInput = document.getElementById('bookmarkName');
+        const urlInput = document.getElementById('bookmarkURL');
+        const title = customName || (titleInput ? titleInput.value.trim() : '');
+        const url = customUrl || (urlInput ? urlInput.value.trim() : '');
+        if (!url) {
+          alert('Please enter a valid link/URL.');
+          return;
+        }
+        const user = ProfilixAPI.getUser();
+        if (!user) {
+          alert('Please sign in first to save bookmarks to your profile!');
+          window.location.href = 'home.html';
+          return;
+        }
+        const res = await ProfilixAPI.addBookmark(title || url, url);
+        if (res.ok) {
+          if (titleInput) titleInput.value = '';
+          if (urlInput) urlInput.value = '';
+          loadBookmarks();
+        } else {
+          alert((res.data && res.data.message) || 'Failed to save bookmark.');
+        }
+      };
+
+      window.removeBookmarkItem = async function(id) {
+        await ProfilixAPI.deleteBookmark(id);
+        loadBookmarks();
       };
 
       closeBtn.addEventListener('click', closeModal);
@@ -523,21 +589,6 @@ body.dark-mode .dark-toggle-btn { border: 1px solid #fff; color: #fff;}
           closeBtn.focus();
           e.preventDefault();
         }
-      });
-
-      // For categories (home page)
-      document.querySelectorAll('.category-card').forEach(card=>{
-        card.addEventListener('click',function(e){
-          e.preventDefault();
-          const name = card.textContent.trim();
-          const src = card.getAttribute('href');
-          modalViewData = {
-            img: '', name, desc:'', link:src, iframe:src,src:src,
-            bookmarked:bookmarks.some(b=>b.url===src)
-          };
-          showModal(modalViewData);
-          addToHistory({name,url:src});
-        });
       });
 
       // For profile cards (directory pages)
@@ -600,8 +651,8 @@ body.dark-mode .dark-toggle-btn { border: 1px solid #fff; color: #fff;}
       <a href="athletes.html" class="category-card" role="listitem" tabindex="0">Athletes</a>
       <a href="politicians.html" class="category-card" role="listitem" tabindex="0">Politicians</a>
       <a href="vloggers.html" class="category-card" role="listitem" tabindex="0">Vloggers</a>
-      <a href="actors.html" class="category-card" role="listitem" tabindex="0">Actors</a>
-      <a href="actresses.html" class="category-card" role="listitem" tabindex="0">Actresses</a>
+      <a href="actor.html" class="category-card" role="listitem" tabindex="0">Actors</a>
+      <a href="actress.html" class="category-card" role="listitem" tabindex="0">Actresses</a>
       <a href="musicians.html" class="category-card" role="listitem" tabindex="0">Musicians</a>
     </section>
     <section id="about" class="about" role="region" aria-label="About Profilix" style="max-width: 700px; margin: 0 auto; padding: 0 20px 50px;">

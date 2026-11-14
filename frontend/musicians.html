@@ -2,8 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8" />
-<title>Musicians - FamousWorld</title>
-<link rel="stylesheet" href="style.css" />
+<title>Musicians - Profilix</title>
+<link rel="stylesheet" href="assets/style.css" />
+<script src="assets/js/api.js"></script>
  <script>
  function searchMusicians() {
 const input = document.getElementById("searchInput");
@@ -17,7 +18,12 @@ const cards = document.querySelectorAll(".profile-card");
  </script>
 </head>
 <body>
- <header class="navbar"><h1 class="logo">FamousWorld 🌍</h1></header>
+ <header class="navbar">
+   <div style="display:flex;align-items:center;gap:18px;">
+     <a href="index.html" class="logo" style="text-decoration:none;color:#fff;">Profilix 🌍</a>
+     <a href="index.html" style="color:#d5f8ff;text-decoration:none;font-weight:600;font-size:0.95em;">← All Categories</a>
+   </div>
+ </header>
  <section class="hero musician-hero">
  <h2>Top Music Icons</h2>
  <p>Search and connect to your favorite music legends.</p>
